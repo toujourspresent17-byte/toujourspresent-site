@@ -9,7 +9,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 OUT = ROOT / "public"
-OLD = ROOT.parent / "tp-site-v2"
+OLD = ROOT / "legacy"
 SITE = "https://www.toujourspresent.com"
 PHONE, PHONE_HREF = "07 83 47 65 70", "+33783476570"
 MAIL = "contact@toujourspresent.com"
