@@ -1,5 +1,5 @@
 """Builds the Toujours Présent site v3 (static HTML). Run: python3 build.py
-Dedicated pages are written here; secondary pages reuse the text of the current site (../tp-site-v2)."""
+Dedicated pages are written here; secondary pages reuse the text of the former site, kept in legacy/."""
 
 import html
 import json
@@ -245,9 +245,9 @@ def home():
   {faq(FAQ_HOME)}
 </div></section>
 {cta()}"""
-    page("/", "Toujours Présent — nettoyage copropriétés, bureaux et bateaux à La Rochelle",
+    page("/", "Nettoyage copropriétés, bureaux, bateaux · La Rochelle",
          "Nettoyage de parties communes, de bureaux et conciergerie nautique B2B à La Rochelle. Un interlocuteur, "
-         "photos avant/après après chaque passage, prix nets sans TVA. Audit gratuit.", body, faq_schema(FAQ_HOME))
+         "photos après chaque passage, prix nets. Audit gratuit.", body, faq_schema(FAQ_HOME))
 
 
 def service(path, eyebrow, title, lead, intro_items, reels_names, faq_items, seo_title, seo_desc, extra=""):
@@ -284,7 +284,7 @@ def services():
              ("Parkings, caves, locaux vélos", "Balayage et entretien régulier."),
              ("Remise en état", "Après travaux, déménagement ou dégât.")],
             ["05-meme-evier-meme-robinet", "07-la-ou-personne-ne-regarde"], FAQ_COPRO,
-            "Nettoyage de copropriétés et parties communes à La Rochelle · Toujours Présent",
+            "Nettoyage de copropriétés à La Rochelle · Toujours Présent",
             "Entretien des parties communes pour syndics : halls, escaliers, ascenseurs, locaux poubelles. Rapport photo "
             "après chaque passage, prix nets sans TVA. Audit gratuit.")
     service("/bureaux/", "Tertiaire", "Bureaux, cabinets<br>&amp; coworkings",
@@ -297,7 +297,7 @@ def services():
             ["06-interieur-apres-passage", "08-chandeliers-inox-miroir"],
             [FAQ_HOME[0], FAQ_HOME[1], ("Intervenez-vous en dehors des heures d'ouverture ?",
               "Oui : tôt le matin, le soir ou le week-end, selon vos contraintes d'accès."), FAQ_HOME[3]],
-            "Nettoyage de bureaux et cabinets médicaux à La Rochelle · Toujours Présent",
+            "Nettoyage de bureaux à La Rochelle · Toujours Présent",
             "Entretien de bureaux, cabinets médicaux et coworkings à La Rochelle. Produits éco-certifiés, rapport photo, "
             "prix nets sans TVA. Première prestation offerte.")
     service("/nautique/", "Concessionnaires · loueurs · chantiers", "Conciergerie<br>nautique B2B",
@@ -311,7 +311,7 @@ def services():
             [("Travaillez-vous pour les particuliers ?", "Non : la conciergerie nautique est réservée aux professionnels."),
              FAQ_HOME[1], ("Pouvez-vous préparer une flotte avant un salon ?",
               "Oui, avec un planning par bateau et un compte-rendu photo avant la remise."), FAQ_HOME[2]],
-            "Conciergerie nautique B2B à La Rochelle — nettoyage et préparation de bateaux · Toujours Présent",
+            "Entretien de bateaux B2B à La Rochelle · Toujours Présent",
             "Nettoyage, préparation et surveillance de bateaux pour concessionnaires, loueurs et chantiers au Port des "
             "Minimes. Rapport photo, remise flotte.")
     service("/residences/", "Logements d'entreprise", "Résidences<br>professionnelles",
@@ -323,7 +323,7 @@ def services():
              ("Formules sur devis", "L'essentiel, gestion complète, options.")],
             ["06-interieur-apres-passage", "05-meme-evier-meme-robinet"],
             [FAQ_HOME[1], FAQ_HOME[2], FAQ_HOME[3]],
-            "Intendance de résidences professionnelles à La Rochelle · Toujours Présent",
+            "Intendance de résidences à La Rochelle · Toujours Présent",
             "Intendance de logements d'entreprise : préparation avant arrivée, grand ménage, visites de contrôle. Rapport photo.")
 
 
@@ -473,7 +473,7 @@ def main():
     OUT.mkdir()
     for d in ("assets", "media", "photos"):
         shutil.copytree(ROOT / d, OUT / d)
-    for f in ("logo.jpg", "favicon.ico", "vercel.json", "robots.txt"):
+    for f in ("logo.jpg", "favicon.ico", "vercel.json", "robots.txt", "llms.txt"):
         if (ROOT / f).exists():
             shutil.copy(ROOT / f, OUT / f)
     keep = {"", "coproprietes", "bureaux", "nautique", "residences", "contact"}
