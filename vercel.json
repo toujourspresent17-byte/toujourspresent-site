@@ -1,0 +1,14 @@
+{
+  "buildCommand": "python3 build.py",
+  "outputDirectory": "public",
+  "installCommand": "echo pas-de-dependances",
+  "framework": null,
+  "cleanUrls": false,
+  "headers": [
+    {
+      "source": "/(.*)",
+      "has": [{ "type": "host", "value": ".*\\.vercel\\.app" }],
+      "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }]
+    }
+  ]
+}

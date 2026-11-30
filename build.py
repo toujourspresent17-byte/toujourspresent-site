@@ -1,0 +1,493 @@
+"""Builds the Toujours Présent site v3 (static HTML). Run: python3 build.py
+Dedicated pages are written here; secondary pages reuse the text of the current site (../tp-site-v2)."""
+
+import html
+import json
+import re
+import shutil
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent
+OUT = ROOT / "public"
+OLD = ROOT.parent / "tp-site-v2"
+SITE = "https://www.toujourspresent.com"
+PHONE, PHONE_HREF = "07 83 47 65 70", "+33783476570"
+MAIL = "contact@toujourspresent.com"
+FORMSPREE = "https://formspree.io/f/xjgdajpe"
+e = html.escape
+
+NAV = [("/coproprietes/", "Copropriétés"), ("/bureaux/", "Bureaux"), ("/nautique/", "Nautique"),
+       ("/residences/", "Résidences"), ("/histoire/", "Qui sommes-nous"), ("/blog/", "Blog")]
+MARQUEE = ["Copropriétés", "Bureaux", "Bateaux", "Rapport photo à chaque passage", "Prix nets, sans TVA",
+           "Port des Minimes · La Rochelle", "Audit gratuit", "Un interlocuteur unique"]
+
+BUSINESS = {
+    "@context": "https://schema.org", "@type": "LocalBusiness", "name": "Toujours Présent",
+    "url": SITE, "telephone": PHONE_HREF, "email": MAIL, "image": f"{SITE}/logo.jpg",
+    "address": {"@type": "PostalAddress", "streetAddress": "Port des Minimes", "addressLocality": "La Rochelle",
+                "postalCode": "17000", "addressCountry": "FR"},
+    "areaServed": ["La Rochelle", "Île de Ré", "Rochefort", "Royan", "Niort", "Nantes", "Bordeaux", "Paris"],
+    "description": "Nettoyage de copropriétés, de bureaux et conciergerie nautique B2B à La Rochelle. "
+                   "Rapport photo après chaque passage.",
+}
+
+
+def page(path: str, title: str, desc: str, body: str, extra_head: str = "") -> None:
+    url = SITE + path
+    nav = "".join(f'<a href="{h}"{" aria-current=page" if path.startswith(h) else ""}>{e(t)}</a>' for h, t in NAV)
+    marquee = "".join(f"<span>{e(m)}</span>" for m in MARQUEE * 2)
+    doc = f"""<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{e(title)}</title>
+<meta name="description" content="{e(desc)}">
+<link rel="canonical" href="{url}">
+<meta property="og:title" content="{e(title)}">
+<meta property="og:description" content="{e(desc)}">
+<meta property="og:url" content="{url}">
+<meta property="og:image" content="{SITE}/media/hero.jpg">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:type" content="website">
+<link rel="icon" href="/favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{json.dumps(BUSINESS, ensure_ascii=False)}</script>
+{extra_head}
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="/"><img src="/logo.jpg" alt="Logo Toujours Présent"><span>Toujours Présent</span></a>
+  <button class="burger" aria-label="Menu" onclick="document.querySelector('.nav').classList.toggle('open')">☰</button>
+  <nav class="nav">{nav}</nav>
+  <a class="btn btn-coral btn-small" href="/contact/">Audit gratuit</a>
+</div></header>
+<div class="marquee" aria-hidden="true"><div class="marquee-track">{marquee}</div></div>
+<main>
+{body}
+</main>
+<footer><div class="wrap">
+  <div class="cols">
+    <div><div class="big">Toujours<br>Présent</div>
+      <p>Un contrat. Un interlocuteur. Un passage prouvé.</p>
+      <a href="tel:{PHONE_HREF}"><b>{PHONE}</b></a><a href="mailto:{MAIL}">{MAIL}</a>
+      <p class="muted">Port des Minimes, La Rochelle</p></div>
+    <div><h4>Prestations</h4><a href="/coproprietes/">Copropriétés</a><a href="/bureaux/">Bureaux & cabinets</a>
+      <a href="/nautique/">Nautique B2B</a><a href="/residences/">Résidences</a><a href="/tarifs/">Tarifs</a></div>
+    <div><h4>Entreprise</h4><a href="/histoire/">Qui sommes-nous</a><a href="/avantages/">Avantages</a>
+      <a href="/ecologie/">Engagement écologique</a><a href="/partenaires/">Partenaires</a><a href="/zone/">Zone d'intervention</a></div>
+    <div><h4>Ressources</h4><a href="/blog/">Blog</a><a href="/checklist/">Checklist audit</a>
+      <a href="/contact/">Demander un audit</a></div>
+  </div>
+  <div class="legal"><span>© 2026 Toujours Présent · Entreprise individuelle · SIRET 984 964 957 00018 ·
+    TVA non applicable, art. 293 B du CGI</span>
+    <span><a style="display:inline" href="/mentions-legales/">Mentions légales</a> ·
+    <a style="display:inline" href="/cgv/">CGV</a></span></div>
+</div></footer>
+<a class="fab" href="https://wa.me/{PHONE_HREF.lstrip('+')}" aria-label="WhatsApp">✆</a>
+<script src="/assets/site.js" defer></script>
+</body>
+</html>
+"""
+    target = OUT / path.lstrip("/") / "index.html" if path.endswith("/") else OUT / path.lstrip("/")
+    target.parent.mkdir(parents=True, exist_ok=True)
+    target.write_text(doc, encoding="utf-8")
+
+
+# ---------- shared blocks ----------
+def ba(before: str, after: str, caption: str) -> str:
+    return f"""<figure style="margin:0"><div class="ba">
+  <img src="{before}" alt="Avant : {e(caption)}" loading="lazy">
+  <img class="after" src="{after}" alt="Après : {e(caption)}" loading="lazy">
+  <span class="lbl l">AVANT</span><span class="lbl r">APRÈS</span><div class="bar"></div>
+  <input type="range" min="0" max="100" value="50" aria-label="Comparer avant et après : {e(caption)}">
+</div><figcaption class="ba-cap">{e(caption)}</figcaption></figure>"""
+
+
+BEFORE_AFTER = ('<div class="ba-grid">'
+                + ba("/photos/cockpit-avant.jpg", "/photos/cockpit-apres.jpg", "Coffre de cockpit")
+                + ba("/photos/evier-avant.jpg", "/photos/evier-apres.jpg", "Évier inox")
+                + ba("/photos/poutre-avant.jpg", "/photos/poutre-apres.jpg", "Joints et profilés")
+                + "</div>")
+
+
+def reel(name: str) -> str:
+    return (f'<div class="reel"><video src="/media/{name}.mp4" poster="/media/{name}.jpg" muted loop playsinline '
+            f'preload="none" data-autoplay></video></div>')
+
+
+def faq(items) -> str:
+    return '<div class="faq">' + "".join(f"<details><summary>{e(q)}</summary><p>{e(a)}</p></details>"
+                                         for q, a in items) + "</div>"
+
+
+def faq_schema(items) -> str:
+    data = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+        {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in items]}
+    return f'<script type="application/ld+json">{json.dumps(data, ensure_ascii=False)}</script>'
+
+
+def cta(title="Un audit gratuit, sans engagement", text="20 minutes sur place. Un devis sous 24 à 48 heures."):
+    return f"""<section class="cta-band"><div class="wrap">
+  <h2 class="display">{e(title)}</h2><p>{e(text)}</p>
+  <div class="ctas"><a class="btn btn-white" href="/contact/">Demander mon audit</a>
+  <a class="btn btn-line" href="tel:{PHONE_HREF}">Appeler le {PHONE}</a></div>
+</div></section>"""
+
+
+def page_head(eyebrow: str, title: str, lead: str = "") -> str:
+    return (f'<section class="page-head"><div class="wrap"><span class="eyebrow">{e(eyebrow)}</span>'
+            f'<h1 class="display">{title}</h1>{f"<p>{e(lead)}</p>" if lead else ""}</div></section>')
+
+
+FAQ_HOME = [
+    ("Vos prix incluent-ils la TVA ?", "Toujours Présent est en franchise de TVA (article 293 B du CGI) : le prix du devis est "
+     "le prix final, sans 20 % à ajouter. Pour une copropriété ou un cabinet médical, qui ne récupèrent pas la TVA, la différence est réelle."),
+    ("Comment savoir que le passage a eu lieu ?", "Chaque passage se termine par des photos avant/après et un compte-rendu envoyés le jour même."),
+    ("Et si le travail n'est pas au niveau ?", "Nous revenons, sans frais."),
+    ("Faut-il s'engager ?", "L'audit et le devis sont gratuits et sans engagement. Le contrat se résilie avec un mois de préavis."),
+    ("Où intervenez-vous ?", "La Rochelle et son agglomération, l'Île de Ré, Rochefort, Royan et Niort ; jusqu'à Nantes, Bordeaux et Paris sur demande."),
+    ("Êtes-vous assurés ?", "Oui, responsabilité civile professionnelle en vigueur. L'attestation est jointe au devis."),
+]
+FAQ_COPRO = [
+    ("Le prix du devis est-il le prix final pour la copropriété ?", FAQ_HOME[0][1]),
+    ("Que reçoit le gestionnaire après chaque passage ?", "Un rapport avec les photos avant et après, et les anomalies vues sur "
+     "place : ampoule, fuite, dégradation, encombrants."),
+    ("Faut-il passer en assemblée générale ?", "Le ménage des parties communes relève du budget prévisionnel. Nous remettons un "
+     "devis par résidence, prêt à présenter au conseil syndical."),
+    ("Qui intervient dans l'immeuble ?", "Toujours la même personne, qui connaît l'immeuble et ses accès."),
+    ("Et pendant les absences ?", "Un remplaçant de confiance prend le relais, et le gestionnaire est prévenu avant."),
+]
+
+
+# ---------- dedicated pages ----------
+def home():
+    services = [
+        ("01", "Copropriétés", "Halls, escaliers, ascenseurs, locaux poubelles. Le gestionnaire reçoit la preuve de chaque passage.", "/coproprietes/"),
+        ("02", "Bureaux & cabinets", "Bureaux, cabinets médicaux, coworkings. Passages hors horaires, produits éco-certifiés.", "/bureaux/"),
+        ("03", "Nautique B2B", "Nettoyage, préparation et surveillance de flottes pour concessionnaires et loueurs.", "/nautique/"),
+        ("04", "Résidences", "Intendance de logements d'entreprise, au rythme des arrivées.", "/residences/"),
+    ]
+    cards = "".join(f'<a class="card" href="{h}"><span class="num">{n}</span><h3>{e(t)}</h3><p>{e(d)}</p>'
+                    f'<span class="go">Découvrir →</span></a>' for n, t, d, h in services)
+    body = f"""
+<section class="hero"><div class="wrap">
+  <div>
+    <span class="eyebrow">Port des Minimes · La Rochelle</span>
+    <h1 class="display">Le ménage <em>prouvé</em>,<br>passage après passage.</h1>
+    <p class="lead">Copropriétés, bureaux et bateaux professionnels. Un seul interlocuteur, des photos avant/après envoyées le jour même, et des prix nets, sans TVA à ajouter.</p>
+    <div class="ctas"><a class="btn btn-coral" href="/contact/">Demander un audit gratuit</a>
+      <a class="btn btn-line" href="tel:{PHONE_HREF}">{PHONE}</a></div>
+    <div class="meta"><span>✓ Audit gratuit de 20 min</span><span>✓ Devis sous 24-48 h</span><span>✓ On revient si ce n'est pas au niveau</span></div>
+  </div>
+  <div class="phone-frame"><video src="/media/hero.mp4" poster="/media/hero.jpg" autoplay muted loop playsinline></video>
+    <span class="tag">Sur le terrain, aux Minimes</span></div>
+</div></section>
+
+<section class="block"><div class="wrap">
+  <div class="head"><span class="eyebrow">Nos prestations</span><h2 class="display">Un contrat. Un interlocuteur. Un passage prouvé.</h2></div>
+  <div class="cards">{cards}</div>
+</div></section>
+
+<section class="block dark"><div class="wrap">
+  <div class="head"><span class="eyebrow">Avant / après</span><h2 class="display">Faites glisser. Jugez vous-même.</h2>
+    <p class="muted">Vraies photos de chantier, même angle, avant et après.</p></div>
+  {BEFORE_AFTER}
+</div></section>
+
+<section class="block"><div class="wrap story">
+  <div class="portrait"><video src="/media/04-presentation-laksman.mp4" poster="/media/04-presentation-laksman.jpg" controls playsinline preload="none"></video></div>
+  <div>
+    <span class="eyebrow">Qui sommes-nous</span>
+    <h2 class="display">Bien faire,<br>à visage découvert.</h2>
+    <p>Sur le terrain, les prestataires sont trop souvent invisibles. On ne sait pas qui vient, ni si le passage a eu lieu, ni à qui parler quand quelque chose cloche.</p>
+    <p>Toujours Présent est né de ce constat. Le nom n'est pas un slogan : c'est l'engagement d'un interlocuteur unique, joignable, qui connaît chaque site et répond personnellement de la qualité de son travail.</p>
+    <div class="pillars">
+      <div class="pillar"><b>Un interlocuteur</b>Laksman Sivaruban, fondateur, sur le terrain.</div>
+      <div class="pillar"><b>Une preuve</b>Photos et compte-rendu après chaque passage.</div>
+      <div class="pillar"><b>Une garantie</b>Pas au niveau : on revient, sans frais.</div>
+      <div class="pillar"><b>Un engagement</b>Produits bio certifiés, soutien à la SNSM.</div>
+    </div>
+  </div>
+</div></section>
+
+<section class="block marine"><div class="wrap">
+  <div class="head"><span class="eyebrow">Sur Instagram</span><h2 class="display">Le travail se voit.</h2></div>
+  <div class="reels">{reel("05-meme-evier-meme-robinet")}{reel("01-cockpit-transformation")}{reel("08-chandeliers-inox-miroir")}{reel("07-la-ou-personne-ne-regarde")}</div>
+</div></section>
+
+<section class="block"><div class="wrap">
+  <div class="head"><span class="eyebrow">Ils nous font confiance</span><h2 class="display">Des pros du port.</h2></div>
+  <div class="trust"><span>Catway</span><span>Cat &amp; Go</span></div>
+  <div class="numbers">
+    <div><b>1</b>interlocuteur pour tous vos sites</div>
+    <div><b>0 €</b>de TVA ajoutée à votre devis</div>
+    <div><b>24-48 h</b>pour recevoir votre devis</div>
+    <div><b>100 %</b>des passages documentés en photo</div>
+  </div>
+</div></section>
+
+<section class="block dark"><div class="wrap">
+  <div class="head"><span class="eyebrow">Comment ça marche</span><h2 class="display">Quatre étapes, aucune surprise.</h2></div>
+  <div class="steps">
+    <div class="step"><b>Audit gratuit</b>20 minutes sur place : accès, surfaces, points sensibles.</div>
+    <div class="step"><b>Devis</b>Sous 24 à 48 heures, prix net, sans TVA à ajouter.</div>
+    <div class="step"><b>Passages</b>Toujours la même personne, au rythme convenu.</div>
+    <div class="step"><b>Preuve</b>Photos et compte-rendu le jour même. Pas conforme : on revient.</div>
+  </div>
+</div></section>
+
+<section class="block"><div class="wrap" style="max-width:860px">
+  <div class="head"><span class="eyebrow">Questions fréquentes</span><h2 class="display">Ce qu'on nous demande.</h2></div>
+  {faq(FAQ_HOME)}
+</div></section>
+{cta()}"""
+    page("/", "Toujours Présent — nettoyage copropriétés, bureaux et bateaux à La Rochelle",
+         "Nettoyage de parties communes, de bureaux et conciergerie nautique B2B à La Rochelle. Un interlocuteur, "
+         "photos avant/après après chaque passage, prix nets sans TVA. Audit gratuit.", body, faq_schema(FAQ_HOME))
+
+
+def service(path, eyebrow, title, lead, intro_items, reels_names, faq_items, seo_title, seo_desc, extra=""):
+    lis = "".join(f'<div class="pillar"><b>{e(t)}</b>{e(d)}</div>' for t, d in intro_items)
+    body = f"""
+{page_head(eyebrow, title, lead)}
+<section class="block"><div class="wrap story">
+  <div>
+    <span class="eyebrow">Ce que nous prenons en charge</span>
+    <div class="pillars" style="grid-template-columns:1fr">{lis}</div>
+    <p style="margin-top:28px"><a class="btn btn-coral" href="/contact/">Demander un audit gratuit</a></p>
+  </div>
+  <div class="reels" style="grid-template-columns:1fr 1fr">{"".join(reel(n) for n in reels_names)}</div>
+</div></section>
+{extra}
+<section class="block dark"><div class="wrap">
+  <div class="head"><span class="eyebrow">Avant / après</span><h2 class="display">Faites glisser.</h2></div>
+  {BEFORE_AFTER}
+</div></section>
+<section class="block"><div class="wrap" style="max-width:860px">
+  <div class="head"><span class="eyebrow">Questions fréquentes</span><h2 class="display">En clair.</h2></div>
+  {faq(faq_items)}
+</div></section>
+{cta()}"""
+    page(path, seo_title, seo_desc, body, faq_schema(faq_items))
+
+
+def services():
+    service("/coproprietes/", "Syndics · conseils syndicaux", "Copropriétés &amp;<br>parties communes",
+            "Halls, escaliers, ascenseurs, locaux poubelles, parkings. Un interlocuteur qui connaît chaque immeuble, et la preuve de chaque passage pour le gestionnaire.",
+            [("Halls, escaliers et paliers", "Sols, rampes, portes, boîtes aux lettres."),
+             ("Ascenseurs et vitrages", "Cabine, portes, miroirs, vitrages communs."),
+             ("Locaux poubelles et containers", "Nettoyage du local, sortie et rentrée des bacs."),
+             ("Parkings, caves, locaux vélos", "Balayage et entretien régulier."),
+             ("Remise en état", "Après travaux, déménagement ou dégât.")],
+            ["05-meme-evier-meme-robinet", "07-la-ou-personne-ne-regarde"], FAQ_COPRO,
+            "Nettoyage de copropriétés et parties communes à La Rochelle · Toujours Présent",
+            "Entretien des parties communes pour syndics : halls, escaliers, ascenseurs, locaux poubelles. Rapport photo "
+            "après chaque passage, prix nets sans TVA. Audit gratuit.")
+    service("/bureaux/", "Tertiaire", "Bureaux, cabinets<br>&amp; coworkings",
+            "Locaux professionnels, cabinets médicaux, coworkings, concessions. Passages hors horaires d'ouverture, produits éco-certifiés, première prestation offerte.",
+            [("Entretien courant", "Sols, poussières, poubelles, sanitaires."),
+             ("Points de contact désinfectés", "Poignées, interrupteurs, accueil, salle d'attente."),
+             ("Cuisine et salles de réunion", "Passage renforcé selon l'usage."),
+             ("Vitrerie intérieure", "En option, selon le nombre d'ouvertures."),
+             ("Intervention ponctuelle", "Remise en état, fin de bail, événement.")],
+            ["06-interieur-apres-passage", "08-chandeliers-inox-miroir"],
+            [FAQ_HOME[0], FAQ_HOME[1], ("Intervenez-vous en dehors des heures d'ouverture ?",
+              "Oui : tôt le matin, le soir ou le week-end, selon vos contraintes d'accès."), FAQ_HOME[3]],
+            "Nettoyage de bureaux et cabinets médicaux à La Rochelle · Toujours Présent",
+            "Entretien de bureaux, cabinets médicaux et coworkings à La Rochelle. Produits éco-certifiés, rapport photo, "
+            "prix nets sans TVA. Première prestation offerte.")
+    service("/nautique/", "Concessionnaires · loueurs · chantiers", "Conciergerie<br>nautique B2B",
+            "Surveillance, nettoyage, préparation et livraison de bateaux. Un interlocuteur pour toute la flotte, au Port des Minimes et dans les ports voisins.",
+            [("Abonnement par bateau", "Formules Vigilance, Sérénité ou Prestige, de 2 visites par mois à une visite par semaine."),
+             ("Remise flotte", "Dégressive dès 3 bateaux."),
+             ("Préparation avant salon ou livraison", "Mise en valeur, coque, carré, inox."),
+             ("Surveillance et contrôle", "Contrôle de cale, signaux d'alerte, photos."),
+             ("Réservé aux professionnels", "Concessionnaires, loueurs, chantiers, gestionnaires de flotte.")],
+            ["01-cockpit-transformation", "08-chandeliers-inox-miroir"],
+            [("Travaillez-vous pour les particuliers ?", "Non : la conciergerie nautique est réservée aux professionnels."),
+             FAQ_HOME[1], ("Pouvez-vous préparer une flotte avant un salon ?",
+              "Oui, avec un planning par bateau et un compte-rendu photo avant la remise."), FAQ_HOME[2]],
+            "Conciergerie nautique B2B à La Rochelle — nettoyage et préparation de bateaux · Toujours Présent",
+            "Nettoyage, préparation et surveillance de bateaux pour concessionnaires, loueurs et chantiers au Port des "
+            "Minimes. Rapport photo, remise flotte.")
+    service("/residences/", "Logements d'entreprise", "Résidences<br>professionnelles",
+            "Intendance de logements d'entreprise, au rythme des arrivées et des départs. Pas de conciergerie pour particuliers.",
+            [("Préparation avant arrivée", "Logement prêt, contrôlé, photographié."),
+             ("Grand ménage", "Entre deux occupants ou en fin de séjour."),
+             ("Visites de contrôle", "Passages réguliers et compte-rendu."),
+             ("Coordination", "Lien avec les artisans en cas de besoin."),
+             ("Formules sur devis", "L'essentiel, gestion complète, options.")],
+            ["06-interieur-apres-passage", "05-meme-evier-meme-robinet"],
+            [FAQ_HOME[1], FAQ_HOME[2], FAQ_HOME[3]],
+            "Intendance de résidences professionnelles à La Rochelle · Toujours Présent",
+            "Intendance de logements d'entreprise : préparation avant arrivée, grand ménage, visites de contrôle. Rapport photo.")
+
+
+def contact():
+    body = f"""
+{page_head("Audit gratuit", "Parlons de<br>votre site.", "Un formulaire, un rappel sous 24 heures. L'audit dure 20 minutes sur place et ne vous engage à rien.")}
+<section class="block"><div class="wrap story" style="align-items:start">
+  <form class="form" action="{FORMSPREE}" method="POST">
+    <input type="hidden" name="_subject" value="Demande d'audit — site Toujours Présent">
+    <label>Vous êtes
+      <select name="profil" required><option value="">Choisir</option><option>Syndic / gestionnaire de copropriété</option>
+      <option>Conseil syndical</option><option>Bureau / cabinet / coworking</option><option>Concessionnaire / loueur / chantier naval</option>
+      <option>Logements d'entreprise</option><option>Autre</option></select></label>
+    <label>Société<input name="societe" autocomplete="organization"></label>
+    <label>Nom et prénom<input name="nom" required autocomplete="name"></label>
+    <label>Téléphone<input name="telephone" type="tel" required autocomplete="tel"></label>
+    <label class="full">E-mail<input name="email" type="email" required autocomplete="email"></label>
+    <label class="full">Ville et type de site<input name="site" placeholder="Ex. : résidence de 4 étages, La Rochelle"></label>
+    <label class="full">Votre besoin<textarea name="message" rows="5"></textarea></label>
+    <button class="btn btn-coral full" type="submit">Envoyer ma demande</button>
+  </form>
+  <div>
+    <span class="eyebrow">En direct</span>
+    <h2 class="display" style="font-size:48px;margin:10px 0 18px">Un seul numéro.</h2>
+    <p><a class="btn btn-coral" href="tel:{PHONE_HREF}">{PHONE}</a></p>
+    <p><a href="mailto:{MAIL}">{MAIL}</a><br><a href="https://wa.me/{PHONE_HREF.lstrip('+')}">WhatsApp</a></p>
+    <p class="muted">Port des Minimes, La Rochelle. Interventions à La Rochelle, Île de Ré, Rochefort, Royan, Niort ; Nantes, Bordeaux et Paris sur demande.</p>
+  </div>
+</div></section>"""
+    page("/contact/", "Demander un audit gratuit · Toujours Présent",
+         "Audit propreté gratuit de 20 minutes à La Rochelle et alentours. Devis sous 24 à 48 heures.", body)
+
+
+# ---------- secondary pages: reuse the current site's text ----------
+def from_old(rel: str) -> None:
+    src = OLD / rel / "index.html" if rel else OLD / "index.html"
+    if not src.exists():
+        return
+    t = src.read_text(encoding="utf-8")
+    main = re.search(r"<main>(.*)</main>", t, re.S)
+    if not main:
+        return
+    m = main.group(1)
+    m = re.sub(r"<(script|form|iframe|style)\b.*?</\1>", "", m, flags=re.S | re.I)
+    m = re.sub(r"\s(class|style|data-[\w-]+)=\"[^\"]*\"", "", m)
+    m = re.sub(r"<(section|div|article)[^>]*>|</(section|div|article)>", "", m)
+    h1 = re.search(r"<h1>(.*?)</h1>", m, re.S)
+    title_txt = re.sub(r"<[^>]+>", " ", h1.group(1)).strip() if h1 else ""
+    if h1:
+        m = m.replace(h1.group(0), "", 1)
+    old_title = re.search(r"<title>(.*?)</title>", t, re.S)
+    old_desc = re.search(r'<meta name="description" content="([^"]*)"', t)
+    eyebrow = {"blog": "Blog", "zone": "Zone d'intervention", "en": "English"}.get(rel.split("/")[0], "Toujours Présent")
+    body = page_head(eyebrow, e(title_txt) or "Toujours Présent") + f'<div class="wrap prose">{m}</div>' + cta()
+    page("/" + rel + "/" if rel else "/", html.unescape(old_title.group(1)) if old_title else title_txt,
+         html.unescape(old_desc.group(1)) if old_desc else "", body)
+
+
+# ---------- blog: one Markdown file per article in content/blog/ ----------
+BLOG = ROOT / "content" / "blog"
+
+
+def _inline(t: str) -> str:
+    t = e(t)
+    t = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", t)
+    t = re.sub(r"(?<!\*)\*(?!\*)(.+?)(?<!\*)\*(?!\*)", r"<em>\1</em>", t)
+    t = re.sub(r"\[([^\]]+)\]\(([^)\s]+)\)", r'<a href="\2">\1</a>', t)
+    return t
+
+
+def md_to_html(md: str) -> str:
+    out, para, lst, ordered = [], [], [], False
+
+    def flush():
+        nonlocal para, lst
+        if para:
+            out.append("<p>" + _inline(" ".join(para)) + "</p>"); para = []
+        if lst:
+            tag = "ol" if ordered else "ul"
+            out.append(f"<{tag}>" + "".join(f"<li>{_inline(i)}</li>" for i in lst) + f"</{tag}>"); lst = []
+    for raw in md.splitlines():
+        line = raw.rstrip()
+        if not line.strip():
+            flush(); continue
+        m = re.match(r"^(#{2,4})\s+(.*)", line)
+        if m:
+            flush(); lvl = len(m.group(1)); out.append(f"<h{lvl}>{_inline(m.group(2))}</h{lvl}>"); continue
+        m = re.match(r"^\s*(?:[-*]|(\d+)[.)])\s+(.*)", line)
+        if m:
+            if para:
+                flush()
+            ordered = bool(m.group(1)); lst.append(m.group(2)); continue
+        m = re.match(r"^!\[([^\]]*)\]\(([^)\s]+)\)", line)
+        if m:
+            flush(); out.append(f'<img src="{e(m.group(2))}" alt="{e(m.group(1))}" loading="lazy">'); continue
+        if line.startswith("> "):
+            flush(); out.append("<blockquote><p>" + _inline(line[2:]) + "</p></blockquote>"); continue
+        para.append(line.strip())
+    flush()
+    return "\n".join(out)
+
+
+def read_post(path: Path) -> dict:
+    raw = path.read_text(encoding="utf-8")
+    meta, body = {}, raw
+    m = re.match(r"^---\s*\n(.*?)\n---\s*\n(.*)$", raw, re.S)
+    if m:
+        body = m.group(2)
+        for line in m.group(1).splitlines():
+            if ":" in line:
+                k, v = line.split(":", 1)
+                meta[k.strip()] = v.strip().strip('"').strip("'")
+    meta.setdefault("slug", path.stem)
+    meta.setdefault("title", path.stem.replace("-", " ").capitalize())
+    meta.setdefault("description", "")
+    meta.setdefault("date", "2026-01-01")
+    meta.setdefault("author", "Laksman Sivaruban")
+    meta["html"] = md_to_html(body)
+    return meta
+
+
+def blog():
+    posts = sorted((read_post(p) for p in BLOG.glob("*.md")), key=lambda x: x["date"], reverse=True)
+    for post in posts:
+        url = f"{SITE}/blog/{post['slug']}/"
+        schema = {"@context": "https://schema.org", "@type": "BlogPosting", "headline": post["title"],
+                  "description": post["description"], "datePublished": post["date"], "mainEntityOfPage": url,
+                  "author": {"@type": "Person", "name": post["author"]},
+                  "publisher": {"@type": "Organization", "name": "Toujours Présent", "logo": f"{SITE}/logo.jpg"}}
+        when = post["date"]
+        body = (page_head("Blog", e(post["title"]), post["description"])
+                + f'<div class="wrap prose"><p class="muted">{e(post["author"])} · {e(when)}</p>{post["html"]}</div>'
+                + cta())
+        page(f"/blog/{post['slug']}/", f"{post['title']} · Toujours Présent", post["description"], body,
+             f'<script type="application/ld+json">{json.dumps(schema, ensure_ascii=False)}</script>')
+    cards = "".join(f'<a class="card" href="/blog/{p["slug"]}/"><span class="num">{e(p["date"][8:10] + "/" + p["date"][5:7])}</span>'
+                    f'<h3>{e(p["title"])}</h3><p>{e(p["description"])}</p><span class="go">Lire →</span></a>' for p in posts)
+    body = (page_head("Blog", "Le journal<br>du terrain.", "Conseils pour syndics, gestionnaires de flotte et bureaux, depuis le Port des Minimes.")
+            + f'<section class="block"><div class="wrap"><div class="cards" style="grid-template-columns:repeat(auto-fill,minmax(260px,1fr))">{cards}</div></div></section>'
+            + cta())
+    page("/blog/", "Blog · Toujours Présent", "Conseils pour syndics, gestionnaires de flotte et bureaux, à La Rochelle.", body)
+
+
+def main():
+    if OUT.exists():
+        shutil.rmtree(OUT)
+    OUT.mkdir()
+    for d in ("assets", "media", "photos"):
+        shutil.copytree(ROOT / d, OUT / d)
+    for f in ("logo.jpg", "favicon.ico", "vercel.json", "robots.txt"):
+        if (ROOT / f).exists():
+            shutil.copy(ROOT / f, OUT / f)
+    keep = {"", "coproprietes", "bureaux", "nautique", "residences", "contact"}
+    for p in sorted(OLD.rglob("index.html")):
+        rel = str(p.parent.relative_to(OLD)).replace(".", "")
+        if rel not in keep and not rel.startswith("blog"):
+            from_old(rel)
+    home(); services(); contact(); blog()
+    urls = sorted("/" + str(p.parent.relative_to(OUT)).replace(".", "") for p in OUT.rglob("index.html"))
+    sm = "\n".join(f"  <url><loc>{SITE}{u.rstrip('/') + '/' if u != '/' else '/'}</loc></url>".replace("//</loc>", "/</loc>")
+                   for u in urls)
+    (OUT / "sitemap.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{sm}\n</urlset>\n')
+    print(len(urls), "pages")
+
+
+if __name__ == "__main__":
+    main()
