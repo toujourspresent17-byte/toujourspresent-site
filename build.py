@@ -23,13 +23,25 @@ MARQUEE = ["Copropriétés", "Bureaux", "Bateaux", "Rapport photo à chaque pass
            "Port des Minimes · La Rochelle", "Audit gratuit", "Un interlocuteur unique"]
 
 BUSINESS = {
-    "@context": "https://schema.org", "@type": "LocalBusiness", "name": "Toujours Présent",
-    "url": SITE, "telephone": PHONE_HREF, "email": MAIL, "image": f"{SITE}/logo.jpg",
+    "@context": "https://schema.org", "@type": "LocalBusiness", "@id": f"{SITE}/#entreprise", "name": "Toujours Présent",
+    "url": SITE, "telephone": PHONE_HREF, "email": MAIL, "image": f"{SITE}/logo.jpg", "logo": f"{SITE}/logo.jpg",
+    "founder": {"@type": "Person", "name": "Laksman Sivaruban", "jobTitle": "Gérant"},
+    "priceRange": "€€", "currenciesAccepted": "EUR",
     "address": {"@type": "PostalAddress", "streetAddress": "Port des Minimes", "addressLocality": "La Rochelle",
-                "postalCode": "17000", "addressCountry": "FR"},
-    "areaServed": ["La Rochelle", "Île de Ré", "Rochefort", "Royan", "Niort", "Nantes", "Bordeaux", "Paris"],
-    "description": "Nettoyage de copropriétés, de bureaux et conciergerie nautique B2B à La Rochelle. "
-                   "Rapport photo après chaque passage.",
+                "postalCode": "17000", "addressRegion": "Nouvelle-Aquitaine", "addressCountry": "FR"},
+    "areaServed": [{"@type": "City", "name": c} for c in ("La Rochelle", "Aytré", "Lagord", "Périgny", "Puilboreau",
+                   "Châtelaillon-Plage", "Île de Ré", "Rochefort", "Royan", "Niort")],
+    "sameAs": ["https://www.instagram.com/toujourspresent.larochelle/", "https://www.facebook.com/1220730244448333",
+               "https://www.linkedin.com/company/147040607/"],
+    "hasOfferCatalog": {"@type": "OfferCatalog", "name": "Services de propreté", "itemListElement": [
+        {"@type": "Offer", "itemOffered": {"@type": "Service", "name": n, "url": f"{SITE}{u}"}} for n, u in (
+            ("Nettoyage de parties communes de copropriétés", "/coproprietes/"),
+            ("Nettoyage de bureaux et de cabinets médicaux", "/bureaux/"),
+            ("Nettoyage et préparation de bateaux pour professionnels", "/nautique/"),
+            ("Intendance de résidences", "/residences/"))]},
+    "description": "Entreprise de propreté au Port des Minimes, à La Rochelle : nettoyage de parties communes de copropriétés, "
+                   "de bureaux et de cabinets, nettoyage et préparation de bateaux pour les professionnels. "
+                   "Photos avant / après après chaque passage, prix nets.",
 }
 
 
@@ -501,7 +513,7 @@ def main():
     OUT.mkdir()
     for d in ("assets", "media", "photos"):
         shutil.copytree(ROOT / d, OUT / d)
-    for f in ("logo.jpg", "favicon.ico", "vercel.json", "robots.txt", "llms.txt"):
+    for f in ("logo.jpg", "favicon.ico", "vercel.json", "robots.txt", "llms.txt", "google5870c2e27db977e5.html"):
         if (ROOT / f).exists():
             shutil.copy(ROOT / f, OUT / f)
     keep = {"", "coproprietes", "bureaux", "nautique", "residences", "contact"}
@@ -515,7 +527,17 @@ def main():
         if not dest.exists():
             dest.parent.mkdir(parents=True, exist_ok=True); dest.write_bytes(data)
     urls = sorted("/" + str(p.parent.relative_to(OUT)).replace(".", "") for p in OUT.rglob("index.html"))
-    sm = "\n".join(f"  <url><loc>{SITE}{u.rstrip('/') + '/' if u != '/' else '/'}</loc></url>".replace("//</loc>", "/</loc>")
+    import datetime as _dt
+    today = _dt.date.today().isoformat()
+    def lastmod(u):
+        m = re.match(r"/blog/([^/]+)", u)
+        if m:
+            f = BLOG / f"{m.group(1)}.md"
+            if f.exists():
+                d = re.search(r"^date:\s*([0-9-]{10})", f.read_text(encoding="utf-8"), re.M)
+                if d: return d.group(1)
+        return today
+    sm = "\n".join(f"  <url><loc>{SITE}{u.rstrip('/') + '/' if u != '/' else '/'}</loc><lastmod>{lastmod(u)}</lastmod></url>".replace("//</loc>", "/</loc>")
                    for u in urls)
     (OUT / "sitemap.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{sm}\n</urlset>\n')
     print(len(urls), "pages")
