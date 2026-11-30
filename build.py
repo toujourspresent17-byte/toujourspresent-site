@@ -398,8 +398,18 @@ def _inline(t: str) -> str:
 def md_to_html(md: str) -> str:
     out, para, lst, ordered = [], [], [], False
 
+    table = []
+
+    def cells(row):
+        return [c.strip() for c in row.strip().strip("|").split("|")]
+
     def flush():
-        nonlocal para, lst
+        nonlocal para, lst, table
+        if table:
+            head, body = cells(table[0]), [cells(r) for r in table[2:]] if len(table) > 1 and set(table[1].replace("|", "").strip()) <= set("-: ") else [cells(r) for r in table[1:]]
+            out.append('<div class="table-wrap" style="overflow-x:auto"><table class="prices"><thead><tr>' + "".join(f"<th>{_inline(c)}</th>" for c in head) + "</tr></thead><tbody>"
+                       + "".join("<tr>" + "".join(f"<td>{_inline(c)}</td>" for c in r) + "</tr>" for r in body) + "</tbody></table></div>")
+            table = []
         if para:
             out.append("<p>" + _inline(" ".join(para)) + "</p>"); para = []
         if lst:
@@ -409,6 +419,12 @@ def md_to_html(md: str) -> str:
         line = raw.rstrip()
         if not line.strip():
             flush(); continue
+        if line.lstrip().startswith("|"):
+            if para or lst:
+                flush()
+            table.append(line); continue
+        if table:
+            flush()
         m = re.match(r"^(#{2,4})\s+(.*)", line)
         if m:
             flush(); lvl = len(m.group(1)); out.append(f"<h{lvl}>{_inline(m.group(2))}</h{lvl}>"); continue
