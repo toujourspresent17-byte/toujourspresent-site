@@ -3,6 +3,7 @@ title: "Rapport photo après chaque passage : la preuve à exiger de son prestat
 description: "Syndics, gestionnaires, entreprises : pourquoi demander des photos datées après chaque passage de ménage, ce qu'un bon rapport contient, et comment l'utiliser."
 date: 2026-11-30
 slug: rapport-photo-menage-preuve-passage
+seo_title: "Rapport photo de ménage : la preuve à exiger"
 author: Laksman Sivaruban
 ---
 

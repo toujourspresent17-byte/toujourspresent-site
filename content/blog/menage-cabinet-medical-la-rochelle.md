@@ -3,6 +3,7 @@ title: "Ménage d'un cabinet médical à La Rochelle : organiser l'entretien aut
 description: "Cabinet médical, paramédical ou dentaire : quelles zones entretenir, à quel moment, avec quelle preuve, et pourquoi le prix net compte quand on ne récupère pas la TVA."
 date: 2026-11-30
 slug: menage-cabinet-medical-la-rochelle
+seo_title: "Ménage de cabinet médical à La Rochelle"
 author: Laksman Sivaruban
 ---
 

@@ -3,6 +3,7 @@ title: "Coworking à La Rochelle : organiser le ménage d'un espace partagé"
 description: "Entrée, cuisine partagée, sanitaires, salles de réunion : comment organiser l'entretien d'un coworking sans gêner les membres, et ce qu'il faut demander à un prestataire."
 date: 2026-11-30
 slug: menage-coworking-la-rochelle
+seo_title: "Ménage d'un coworking à La Rochelle"
 author: Laksman Sivaruban
 ---
 

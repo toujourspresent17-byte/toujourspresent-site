@@ -319,11 +319,14 @@ def services():
              ("Remise flotte", "Dégressive dès 3 bateaux."),
              ("Préparation avant salon ou livraison", "Mise en valeur, coque, carré, inox."),
              ("Surveillance et contrôle", "Contrôle de cale, signaux d'alerte, photos."),
-             ("Réservé aux professionnels", "Concessionnaires, loueurs, chantiers, gestionnaires de flotte.")],
+             ("Réservé aux professionnels", "Concessionnaires, loueurs, chantiers, gestionnaires de flotte."),
+             ("Ce que comprend un nettoyage complet", "Pont, cockpit et caillebotis, inox et chandeliers, carré, cuisine, cabines, sanitaires, cale et fonds, avec des photos avant / après de chaque zone."),
+             ("En complément de votre atelier", "Mécanique, antifouling et réparation de coque restent le métier du chantier : nous prenons en charge la propreté et la présentation des bateaux.")],
             ["01-cockpit-transformation", "08-chandeliers-inox-miroir"],
             [("Travaillez-vous pour les particuliers ?", "Non : la conciergerie nautique est réservée aux professionnels."),
              FAQ_HOME[1], ("Pouvez-vous préparer une flotte avant un salon ?",
-              "Oui, avec un planning par bateau et un compte-rendu photo avant la remise."), FAQ_HOME[2]],
+              "Oui, avec un planning par bateau et un compte-rendu photo avant la remise."), FAQ_HOME[2],
+             ("Quels sont vos tarifs ?", "Abonnements de 65 à 415 € par mois et par bateau selon la taille et la fréquence, nettoyage complet à la carte de 80 à 175 €, mise en valeur de 90 à 160 €. Prix nets, TVA non applicable, remise flotte jusqu'à 20 %.")],
             "Entretien de bateaux B2B à La Rochelle · Toujours Présent",
             "Nettoyage, préparation et surveillance de bateaux pour concessionnaires, loueurs et chantiers au Port des "
             "Minimes. Rapport photo, remise flotte.")
@@ -486,7 +489,8 @@ def blog():
         body = (page_head("Blog", e(post["title"]), post["description"])
                 + f'<div class="wrap prose"><p class="muted">{e(post["author"])} · {e(when)}</p>{post["html"]}</div>'
                 + cta())
-        page(f"/blog/{post['slug']}/", f"{post['title']} · Toujours Présent", post["description"], body,
+        _t = post.get("seo_title") or (f"{post['title']} · Toujours Présent" if len(post["title"]) <= 42 else post["title"])
+        page(f"/blog/{post['slug']}/", _t, post["description"], body,
              f'<script type="application/ld+json">{json.dumps(schema, ensure_ascii=False)}</script>')
     cards = "".join(f'<a class="card" href="/blog/{p["slug"]}/"><span class="num">{e(p["date"][8:10] + "/" + p["date"][5:7])}</span>'
                     f'<h3>{e(p["title"])}</h3><p>{e(p["description"])}</p><span class="go">Lire →</span></a>' for p in posts)
