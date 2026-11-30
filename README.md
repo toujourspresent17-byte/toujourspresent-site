@@ -18,3 +18,5 @@ Texte en Markdown : ## sous-titres, listes, **gras**, [liens](https://…), ![im
 ```
 
 La page `/blog/<slug>/`, la liste `/blog/`, le sitemap et les données structurées Google sont générés automatiquement.
+
+Déploiement automatique : chaque push sur `main` est mis en ligne par Vercel (projet « tp »).
