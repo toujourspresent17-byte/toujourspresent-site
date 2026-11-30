@@ -217,9 +217,9 @@ def home():
     <span class="eyebrow">Qui sommes-nous</span>
     <h2 class="display">Bien faire,<br>à visage découvert.</h2>
     <p>Sur le terrain, les prestataires sont trop souvent invisibles. On ne sait pas qui vient, ni si le passage a eu lieu, ni à qui parler quand quelque chose cloche.</p>
-    <p>Toujours Présent est né de ce constat. Le nom n'est pas un slogan : c'est l'engagement d'un interlocuteur unique, joignable, qui connaît chaque site et répond personnellement de la qualité de son travail.</p>
+    <p>Toujours Présent est né de ce constat. Le nom n'est pas un slogan : c'est l'engagement d'un interlocuteur unique, joignable, qui connaît chaque site et répond personnellement de la qualité du travail. Sur le terrain, Laksman est entouré de collaborateurs de confiance, formés à la même méthode : si l'un est absent, un remplaçant est prévu et vous êtes prévenu.</p>
     <div class="pillars">
-      <div class="pillar"><b>Un interlocuteur</b>Laksman Sivaruban, fondateur, sur le terrain.</div>
+      <div class="pillar"><b>Un interlocuteur</b>Laksman Sivaruban, fondateur, sur le terrain avec une équipe de collaborateurs de confiance.</div>
       <div class="pillar"><b>Une preuve</b>Photos et compte-rendu après chaque passage.</div>
       <div class="pillar"><b>Une garantie</b>Pas au niveau : on revient, sans frais.</div>
       <div class="pillar"><b>Un engagement</b>Produits bio certifiés, soutien à la SNSM.</div>
@@ -295,7 +295,9 @@ def services():
              ("Ascenseurs et vitrages", "Cabine, portes, miroirs, vitrages communs."),
              ("Locaux poubelles et containers", "Nettoyage du local, sortie et rentrée des bacs."),
              ("Parkings, caves, locaux vélos", "Balayage et entretien régulier."),
-             ("Remise en état", "Après travaux, déménagement ou dégât.")],
+             ("Remise en état", "Après travaux, déménagement ou dégât."),
+             ("Un devis prêt pour votre AG", "Après un audit gratuit de 20 minutes, devis détaillé sous 48 h, à joindre tel quel à la convocation."),
+             ("Une équipe de confiance", "Laksman et des collaborateurs formés à notre méthode. En cas d'absence, un remplaçant est prévu et vous êtes prévenu.")],
             ["05-meme-evier-meme-robinet", "07-la-ou-personne-ne-regarde"], FAQ_COPRO,
             "Nettoyage de copropriétés à La Rochelle · Toujours Présent",
             "Entretien des parties communes pour syndics : halls, escaliers, ascenseurs, locaux poubelles. Rapport photo "
