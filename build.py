@@ -5,6 +5,7 @@ import html
 import json
 import re
 import shutil
+import subprocess
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
@@ -467,7 +468,18 @@ def blog():
     page("/blog/", "Blog · Toujours Présent", "Conseils pour syndics, gestionnaires de flotte et bureaux, à La Rochelle.", body)
 
 
+def tracked_public_files():
+    """Files committed inside public/ by outside tools (e.g. AI SEO Crew): kept across rebuilds."""
+    try:
+        out = subprocess.run(["git", "ls-files", "public"], cwd=ROOT, capture_output=True, text=True, check=True).stdout
+        names = [n for n in out.splitlines() if n]
+    except (OSError, subprocess.CalledProcessError):
+        names = [str(p.relative_to(ROOT)) for p in OUT.rglob("*") if p.is_file()] if OUT.exists() else []
+    return {n: (ROOT / n).read_bytes() for n in names if (ROOT / n).is_file()}
+
+
 def main():
+    kept = tracked_public_files()
     if OUT.exists():
         shutil.rmtree(OUT)
     OUT.mkdir()
@@ -482,6 +494,10 @@ def main():
         if rel not in keep and not rel.startswith("blog"):
             from_old(rel)
     home(); services(); contact(); blog()
+    for name, data in kept.items():  # files added by AI SEO Crew, never overwrite a generated page
+        dest = ROOT / name
+        if not dest.exists():
+            dest.parent.mkdir(parents=True, exist_ok=True); dest.write_bytes(data)
     urls = sorted("/" + str(p.parent.relative_to(OUT)).replace(".", "") for p in OUT.rglob("index.html"))
     sm = "\n".join(f"  <url><loc>{SITE}{u.rstrip('/') + '/' if u != '/' else '/'}</loc></url>".replace("//</loc>", "/</loc>")
                    for u in urls)
