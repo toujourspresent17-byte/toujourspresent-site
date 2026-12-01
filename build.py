@@ -258,7 +258,7 @@ def home():
   {faq(FAQ_HOME)}
 </div></section>
 {cta()}"""
-    page("/", "Nettoyage copropriétés, bureaux, bateaux · La Rochelle",
+    page("/", "Entreprise de nettoyage à La Rochelle : copropriétés, bureaux, bateaux",
          "Nettoyage de parties communes, de bureaux et conciergerie nautique B2B à La Rochelle. Un interlocuteur, "
          "photos après chaque passage, prix nets. Audit gratuit.", body, faq_schema(FAQ_HOME))
 
