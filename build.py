@@ -30,7 +30,7 @@ BUSINESS = {
     "address": {"@type": "PostalAddress", "streetAddress": "Port des Minimes", "addressLocality": "La Rochelle",
                 "postalCode": "17000", "addressRegion": "Nouvelle-Aquitaine", "addressCountry": "FR"},
     "areaServed": [{"@type": "City", "name": c} for c in ("La Rochelle", "Aytré", "Lagord", "Périgny", "Puilboreau",
-                   "Châtelaillon-Plage", "Île de Ré", "Rochefort", "Royan", "Niort")],
+                   "Châtelaillon-Plage", "Dompierre-sur-Mer", "Sainte-Soulle", "Île de Ré", "Rochefort", "Royan", "Niort")],
     "sameAs": ["https://www.instagram.com/toujourspresent.larochelle/", "https://www.facebook.com/1220730244448333",
                "https://www.linkedin.com/company/147040607/"],
     "hasOfferCatalog": {"@type": "OfferCatalog", "name": "Services de propreté", "itemListElement": [
@@ -38,7 +38,9 @@ BUSINESS = {
             ("Nettoyage de parties communes de copropriétés", "/coproprietes/"),
             ("Nettoyage de bureaux et de cabinets médicaux", "/bureaux/"),
             ("Nettoyage et préparation de bateaux pour professionnels", "/nautique/"),
-            ("Intendance de résidences", "/residences/"))]},
+            ("Intendance de résidences", "/residences/"),
+            ("Nettoyage de résidences services seniors", "/blog/nettoyage-residence-seniors-la-rochelle/"),
+            ("Remise en état de logements entre deux locataires", "/blog/remise-en-etat-logement-entre-locataires-la-rochelle/"))]},
     "description": "Entreprise de propreté au Port des Minimes, à La Rochelle : nettoyage de parties communes de copropriétés, "
                    "de bureaux et de cabinets, nettoyage et préparation de bateaux pour les professionnels. "
                    "Photos avant / après après chaque passage, prix nets.",
