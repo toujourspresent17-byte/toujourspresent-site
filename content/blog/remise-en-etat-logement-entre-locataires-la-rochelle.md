@@ -31,7 +31,7 @@ Avant et après chaque intervention, nous prenons des photos pièce par pièce, 
 
 ## Délai et prix
 
-Intervention **sous 48 heures** à La Rochelle et alentours, selon disponibilité. Le prix dépend de la surface et de l'état du logement : nous le fixons après photos ou visite, et il est **net** (TVA non applicable, article 293 B du CGI).
+Intervention **sous 48 heures** à La Rochelle et alentours, selon disponibilité. Prix nets (TVA non applicable, article 293 B du CGI) : **studio 150 €, T2 210 €, T3 280 €**, maison sur devis. Le prix est confirmé après photos ou visite, avant toute intervention. Toutes nos prestations ponctuelles : [ménage à la demande à La Rochelle](/blog/menage-a-la-demande-la-rochelle-prix/).
 
 ## Nous contacter
 
