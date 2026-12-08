@@ -17,9 +17,9 @@ MAIL = "contact@toujourspresent.com"
 FORMSPREE = "https://formspree.io/f/xjgdajpe"
 e = html.escape
 
-NAV = [("/coproprietes/", "Copropriétés"), ("/bureaux/", "Bureaux"), ("/nautique/", "Nautique"),
-       ("/residences/", "Résidences"), ("/histoire/", "Qui sommes-nous"), ("/blog/", "Blog")]
-MARQUEE = ["Copropriétés", "Bureaux", "Bateaux", "Rapport photo à chaque passage", "Prix nets, sans TVA",
+NAV = [("/particuliers/", "Particuliers"), ("/residences-secondaires/", "Résidences secondaires"),
+       ("/coproprietes/", "Copropriétés"), ("/bureaux/", "Bureaux"), ("/nautique/", "Nautique"), ("/blog/", "Blog")]
+MARQUEE = ["Ménage à domicile", "Jardinage", "Petit bricolage", "Résidences secondaires", "Copropriétés", "Bureaux", "Bateaux", "Rapport photo à chaque passage", "Prix nets, sans TVA",
            "Port des Minimes · La Rochelle", "Audit gratuit", "Un interlocuteur unique"]
 
 BUSINESS = {
@@ -33,16 +33,19 @@ BUSINESS = {
                    "Châtelaillon-Plage", "Dompierre-sur-Mer", "Sainte-Soulle", "Île de Ré", "Rochefort", "Royan", "Niort")],
     "sameAs": ["https://www.instagram.com/toujourspresent.larochelle/", "https://www.facebook.com/1220730244448333",
                "https://www.linkedin.com/company/147040607/"],
-    "hasOfferCatalog": {"@type": "OfferCatalog", "name": "Services de propreté", "itemListElement": [
+    "hasOfferCatalog": {"@type": "OfferCatalog", "name": "Services Toujours Présent", "itemListElement": [
         {"@type": "Offer", "itemOffered": {"@type": "Service", "name": n, "url": f"{SITE}{u}"}} for n, u in (
+            ("Ménage, repassage, jardinage, petit bricolage et aide informatique à domicile", "/particuliers/"),
+            ("Surveillance et entretien de résidences secondaires, ménage de locations saisonnières", "/residences-secondaires/"),
             ("Nettoyage de parties communes de copropriétés", "/coproprietes/"),
             ("Nettoyage de bureaux et de cabinets médicaux", "/bureaux/"),
             ("Nettoyage et préparation de bateaux pour professionnels", "/nautique/"),
             ("Intendance de résidences", "/residences/"),
             ("Nettoyage de résidences services seniors", "/blog/nettoyage-residence-seniors-la-rochelle/"),
             ("Remise en état de logements entre deux locataires", "/blog/remise-en-etat-logement-entre-locataires-la-rochelle/"))]},
-    "description": "Entreprise de propreté au Port des Minimes, à La Rochelle : nettoyage de parties communes de copropriétés, "
-                   "de bureaux et de cabinets, nettoyage et préparation de bateaux pour les professionnels. "
+    "description": "Entreprise multiservices au Port des Minimes, à La Rochelle : ménage, repassage, jardinage, petit bricolage "
+                   "et aide informatique à domicile, surveillance de résidences secondaires, nettoyage de copropriétés, "
+                   "de bureaux et de bateaux professionnels. "
                    "Photos avant / après après chaque passage, prix nets.",
 }
 
@@ -65,7 +68,11 @@ def page(path: str, title: str, desc: str, body: str, extra_head: str = "") -> N
 <meta property="og:image" content="{SITE}/media/hero.jpg">
 <meta property="og:locale" content="fr_FR">
 <meta property="og:type" content="website">
-<link rel="icon" href="/favicon.ico">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" content="#0e1c31">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
@@ -78,7 +85,7 @@ def page(path: str, title: str, desc: str, body: str, extra_head: str = "") -> N
   <a class="brand" href="/"><img src="/logo.jpg" alt="Logo Toujours Présent"><span>Toujours Présent</span></a>
   <button class="burger" aria-label="Menu" onclick="document.querySelector('.nav').classList.toggle('open')">☰</button>
   <nav class="nav">{nav}</nav>
-  <a class="btn btn-coral btn-small" href="/contact/">Audit gratuit</a>
+  <a class="btn btn-coral btn-small" href="/contact/">Devis gratuit</a>
 </div></header>
 <div class="marquee" aria-hidden="true"><div class="marquee-track">{marquee}</div></div>
 <main>
@@ -90,10 +97,10 @@ def page(path: str, title: str, desc: str, body: str, extra_head: str = "") -> N
       <p>Un contrat. Un interlocuteur. Un passage prouvé.</p>
       <a href="tel:{PHONE_HREF}"><b>{PHONE}</b></a><a href="mailto:{MAIL}">{MAIL}</a>
       <p class="muted">Port des Minimes, La Rochelle</p></div>
-    <div><h4>Prestations</h4><a href="/coproprietes/">Copropriétés</a><a href="/bureaux/">Bureaux & cabinets</a>
+    <div><h4>Prestations</h4><a href="/particuliers/">Particuliers</a><a href="/residences-secondaires/">Résidences secondaires</a><a href="/coproprietes/">Copropriétés</a><a href="/bureaux/">Bureaux & cabinets</a>
       <a href="/nautique/">Nautique B2B</a><a href="/residences/">Résidences</a><a href="/tarifs/">Tarifs</a></div>
     <div><h4>Entreprise</h4><a href="/histoire/">Qui sommes-nous</a><a href="/avantages/">Avantages</a>
-      <a href="/ecologie/">Engagement écologique</a><a href="/partenaires/">Partenaires</a><a href="/zone/">Zone d'intervention</a></div>
+      <a href="/ecologie/">Engagement écologique</a><a href="/partenaires/">Partenaires</a><a href="/zone/">Zone d'intervention</a><a href="/histoire/">Qui sommes-nous</a></div>
     <div><h4>Ressources</h4><a href="/blog/">Blog</a><a href="/checklist/">Checklist audit</a>
       <a href="/contact/">Demander un audit</a></div>
   </div>
@@ -164,7 +171,7 @@ FAQ_HOME = [
     ("Comment savoir que le passage a eu lieu ?", "Chaque passage se termine par des photos avant/après et un compte-rendu envoyés le jour même."),
     ("Et si le travail n'est pas au niveau ?", "Nous revenons, sans frais."),
     ("Faut-il s'engager ?", "L'audit et le devis sont gratuits et sans engagement. Le contrat se résilie avec un mois de préavis."),
-    ("Où intervenez-vous ?", "La Rochelle et son agglomération, l'Île de Ré, Rochefort, Royan et Niort ; jusqu'à Nantes, Bordeaux et Paris sur demande."),
+    ("Où intervenez-vous ?", "La Rochelle et son agglomération (Lagord, Aytré, Périgny, Puilboreau, Nieul, Châtelaillon), l'Île de Ré et Rochefort. Pour les professionnels, jusqu'à Royan et Niort."),
     ("Êtes-vous assurés ?", "Oui, responsabilité civile professionnelle en vigueur. L'attestation est jointe au devis."),
 ]
 FAQ_COPRO = [
@@ -181,10 +188,11 @@ FAQ_COPRO = [
 # ---------- dedicated pages ----------
 def home():
     services = [
-        ("01", "Copropriétés", "Halls, escaliers, ascenseurs, locaux poubelles. Le gestionnaire reçoit la preuve de chaque passage.", "/coproprietes/"),
-        ("02", "Bureaux & cabinets", "Bureaux, cabinets médicaux, coworkings. Passages hors horaires, produits éco-certifiés.", "/bureaux/"),
-        ("03", "Nautique B2B", "Nettoyage, préparation et surveillance de flottes pour concessionnaires et loueurs.", "/nautique/"),
-        ("04", "Résidences", "Intendance de logements d'entreprise, au rythme des arrivées.", "/residences/"),
+        ("01", "Chez vous", "Ménage, repassage, jardinage, petit bricolage, aide informatique. Le même intervenant, chaque semaine.", "/particuliers/"),
+        ("02", "Résidences secondaires", "Surveillance avec photos, ouverture et fermeture de saison, ménage avant votre arrivée ou entre deux locations.", "/residences-secondaires/"),
+        ("03", "Copropriétés", "Halls, escaliers, ascenseurs, locaux poubelles. Le gestionnaire reçoit la preuve de chaque passage.", "/coproprietes/"),
+        ("04", "Bureaux & cabinets", "Bureaux, cabinets médicaux, coworkings. Passages hors horaires, produits éco-certifiés.", "/bureaux/"),
+        ("05", "Nautique B2B", "Nettoyage, préparation et surveillance de flottes pour concessionnaires et loueurs.", "/nautique/"),
     ]
     cards = "".join(f'<a class="card" href="{h}"><span class="num">{n}</span><h3>{e(t)}</h3><p>{e(d)}</p>'
                     f'<span class="go">Découvrir →</span></a>' for n, t, d, h in services)
@@ -192,9 +200,9 @@ def home():
 <section class="hero"><div class="wrap">
   <div>
     <span class="eyebrow">Port des Minimes · La Rochelle</span>
-    <h1 class="display">Le ménage <em>prouvé</em>,<br>passage après passage.</h1>
-    <p class="lead">Copropriétés, bureaux et bateaux professionnels. Un seul interlocuteur, des photos avant/après envoyées le jour même, et des prix nets, sans TVA à ajouter.</p>
-    <div class="ctas"><a class="btn btn-coral" href="/contact/">Demander un audit gratuit</a>
+    <h1 class="display">Votre maison, vos biens,<br>entre de bonnes mains. <em>Prouvé.</em></h1>
+    <p class="lead">Ménage, jardinage, petit bricolage et aide informatique chez vous. Surveillance de votre résidence secondaire. Entretien de copropriétés, de bureaux et de bateaux. Un seul interlocuteur, un compte rendu après chaque passage, des prix nets.</p>
+    <div class="ctas"><a class="btn btn-coral" href="/contact/">Demander un devis gratuit</a>
       <a class="btn btn-line" href="tel:{PHONE_HREF}">{PHONE}</a></div>
     <div class="meta"><span>✓ Audit gratuit de 20 min</span><span>✓ Devis sous 24-48 h</span><span>✓ On revient si ce n'est pas au niveau</span></div>
   </div>
@@ -260,9 +268,9 @@ def home():
   {faq(FAQ_HOME)}
 </div></section>
 {cta()}"""
-    page("/", "Entreprise de nettoyage à La Rochelle : copropriétés, bureaux, bateaux",
-         "Nettoyage de parties communes, de bureaux et conciergerie nautique B2B à La Rochelle. Un interlocuteur, "
-         "photos après chaque passage, prix nets. Audit gratuit.", body, faq_schema(FAQ_HOME))
+    page("/", "Ménage à domicile et multiservices à La Rochelle · Toujours Présent",
+         "Ménage, repassage, jardinage, petit bricolage, aide informatique à domicile, résidences secondaires, copropriétés "
+         "et bureaux à La Rochelle. Un interlocuteur, compte rendu après chaque passage, prix nets.", body, faq_schema(FAQ_HOME))
 
 
 def service(path, eyebrow, title, lead, intro_items, reels_names, faq_items, seo_title, seo_desc, extra=""):
@@ -345,6 +353,61 @@ def services():
             [FAQ_HOME[1], FAQ_HOME[2], FAQ_HOME[3]],
             "Intendance de résidences à La Rochelle · Toujours Présent",
             "Intendance de logements d'entreprise : préparation avant arrivée, grand ménage, visites de contrôle. Rapport photo.")
+
+
+def price_table(rows):
+    trs = "".join(f"<tr><td>{e(a)}</td><td><b>{e(b)}</b></td></tr>" for a, b in rows)
+    return (f'<section class="block"><div class="wrap" style="max-width:860px"><div class="head"><span class="eyebrow">Tarifs</span>'
+            f'<h2 class="display">Des prix clairs.</h2><p class="muted">Prix nets : TVA non applicable, art. 293 B du CGI. Devis gratuit.</p></div>'
+            f'<table style="width:100%;border-collapse:collapse;font-size:1.05rem">{trs}</table></div></section>')
+
+
+def multiservices():
+    service("/particuliers/", "Particuliers · La Rochelle", "Chez vous,<br>on s'occupe de tout",
+            "Ménage, repassage, jardinage, petit bricolage, aide informatique. Le même intervenant chaque semaine, un compte rendu après chaque passage, et un seul numéro à appeler.",
+            [("Ménage et repassage", "Chaque semaine ou tous les quinze jours, toujours la même personne."),
+             ("Petit jardinage", "Tonte, taille de haies, désherbage, ramassage des feuilles."),
+             ("Petit bricolage", "Montage de meubles, fixations, petites réparations (interventions de 2 h maximum)."),
+             ("Aide informatique", "Ordinateur, tablette, téléphone, démarches en ligne, chez vous et à votre rythme."),
+             ("Courses", "Livrées et rangées, en complément du ménage."),
+             ("Pour vos parents", "Vous habitez loin ? Vous recevez un message après chaque passage chez eux."),
+             ("Une équipe de confiance", "Laksman et des collaborateurs formés à notre méthode. En cas d'absence, un remplaçant est prévu et vous êtes prévenu.")],
+            ["05-meme-evier-meme-robinet", "06-interieur-apres-passage"],
+            [("Qui vient chez moi ?", "Toujours la même personne, présentée avant le premier passage. Si elle est absente, un remplaçant de confiance vient et vous êtes prévenu."),
+             ("Faut-il s'engager ?", "Non : le premier mois sert d'essai, puis le contrat se résilie avec un mois de préavis. Les prestations ponctuelles demandent un acompte de 30 %."),
+             ("Fournissez-vous les produits ?", "Oui, produits éco-certifiés compris dans le prix. Nous pouvons aussi utiliser les vôtres."),
+             ("Comment savoir que le passage a eu lieu ?", "Un compte rendu vous est envoyé après chaque passage, et à vos proches si vous le souhaitez."),
+             ("Où intervenez-vous ?", "La Rochelle, Lagord, Aytré, Périgny, Puilboreau, Nieul, Châtelaillon et l'Île de Ré.")],
+            "Ménage à domicile, jardinage, bricolage à La Rochelle · Toujours Présent",
+            "Ménage et repassage 28 €/h, jardinage 35 €/h, petit bricolage et aide informatique 40 €/h à La Rochelle. "
+            "Même intervenant chaque semaine, compte rendu après chaque passage, prix nets.",
+            price_table([("Ménage, repassage, courses (2 h minimum)", "28 € / heure"),
+                         ("Petit jardinage (2 h minimum)", "35 € / heure"),
+                         ("Petit bricolage (2 h maximum par intervention, fournitures en plus)", "40 € / heure"),
+                         ("Aide informatique à domicile (1 h minimum)", "40 € / heure"),
+                         ("Grand ménage d'un appartement", "180 €"),
+                         ("Remise en état fin de bail : studio / T2 / T3", "150 € / 210 € / 280 €")]))
+    service("/residences-secondaires/", "Propriétaires · Île de Ré · La Rochelle", "Votre résidence<br>secondaire, surveillée",
+            "Vous êtes loin, nous sommes à côté. Passages réguliers avec photos, ouverture et fermeture de saison, ménage avant votre arrivée ou entre deux locations.",
+            [("Veille avec photos", "Aération, contrôle des fuites et des volets, relevé du courrier, photos envoyées après chaque passage."),
+             ("Ouverture et fermeture de saison", "Eau, électricité, aération, ménage rapide, rapport photo."),
+             ("Ménage avant votre arrivée", "Lits faits, logement prêt, frigo branché si vous le souhaitez."),
+             ("Locations courte durée", "Ménage entre deux séjours, remise des clés, état des lieux photo, linge avec notre blanchisserie partenaire."),
+             ("Un problème ?", "Nous vous prévenons tout de suite et coordonnons l'artisan si besoin.")],
+            ["06-interieur-apres-passage", "07-la-ou-personne-ne-regarde"],
+            [("Quelle zone couvrez-vous ?", "La Rochelle, Châtelaillon et l'Île de Ré (supplément de 15 € par passage pour l'île)."),
+             ("Gérez-vous les annonces de location ?", "Non : nous nous occupons du terrain (ménage, clés, état des lieux, linge). Vous gardez la main sur vos annonces et vos revenus."),
+             ("Comment confier les clés ?", "Remise en main propre, avec un reçu signé ; les clés sont rangées sans adresse."),
+             ("Faut-il s'engager ?", "Les formules de veille se résilient avec un mois de préavis.")],
+            "Gardiennage de résidence secondaire et ménage de location à La Rochelle et sur l'Île de Ré",
+            "Veille de résidence secondaire avec photos dès 49 €/mois, ouverture et fermeture de saison, ménage entre deux "
+            "locations 55 à 75 €. La Rochelle et Île de Ré. Prix nets.",
+            price_table([("Veille : 2 passages par mois, avec photos", "49 € / mois"),
+                         ("Veille : 1 passage par semaine, avec photos", "89 € / mois"),
+                         ("Ouverture ou fermeture de saison (jusqu'à 3 h)", "120 €"),
+                         ("Ménage entre deux séjours : T1-T2 / T3", "55 € / 75 €"),
+                         ("Remise des clés et état des lieux photo", "20 €"),
+                         ("Île de Ré et hors agglomération", "+15 € par passage")]))
 
 
 def contact():
@@ -521,15 +584,15 @@ def main():
     OUT.mkdir()
     for d in ("assets", "media", "photos"):
         shutil.copytree(ROOT / d, OUT / d)
-    for f in ("logo.jpg", "favicon.ico", "vercel.json", "robots.txt", "llms.txt", "google5870c2e27db977e5.html"):
+    for f in ("logo.jpg", "favicon.ico", "icon-192.png", "icon-512.png", "apple-touch-icon.png", "site.webmanifest", "vercel.json", "robots.txt", "llms.txt", "google5870c2e27db977e5.html"):
         if (ROOT / f).exists():
             shutil.copy(ROOT / f, OUT / f)
-    keep = {"", "coproprietes", "bureaux", "nautique", "residences", "contact"}
+    keep = {"", "coproprietes", "bureaux", "nautique", "residences", "contact", "particuliers", "residences-secondaires"}
     for p in sorted(OLD.rglob("index.html")):
         rel = str(p.parent.relative_to(OLD)).replace(".", "")
         if rel not in keep and not rel.startswith("blog"):
             from_old(rel)
-    home(); services(); contact(); blog()
+    home(); services(); multiservices(); contact(); blog()
     for name, data in kept.items():  # files added by AI SEO Crew, never overwrite a generated page
         dest = ROOT / name
         if not dest.exists():
