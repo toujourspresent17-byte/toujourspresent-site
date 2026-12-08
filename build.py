@@ -14,12 +14,12 @@ OLD = ROOT / "legacy"
 SITE = "https://www.toujourspresent.com"
 PHONE, PHONE_HREF = "07 83 47 65 70", "+33783476570"
 MAIL = "contact@toujourspresent.com"
-FORMSPREE = "https://formspree.io/f/xjgdajpe"
+FORMSPREE = "https://hook.eu1.make.com/l2argoofx87aq6wngde6s58ja92gzhre"  # Make -> Zoho (08/12/2026), ancien : formspree.io/f/xjgdajpe
 e = html.escape
 
 NAV = [("/particuliers/", "Particuliers"), ("/residences-secondaires/", "Résidences secondaires"),
        ("/coproprietes/", "Copropriétés"), ("/bureaux/", "Bureaux"), ("/nautique/", "Nautique"), ("/blog/", "Blog")]
-MARQUEE = ["Ménage à domicile", "Jardinage", "Petit bricolage", "Résidences secondaires", "Copropriétés", "Bureaux", "Bateaux", "Rapport photo à chaque passage", "Prix nets, sans TVA",
+MARQUEE = ["Réservation en ligne", "Ménage à domicile", "Canapés et matelas", "Jardinage", "Petit bricolage", "Résidences secondaires", "Copropriétés", "Bureaux", "Bateaux", "Rapport photo à chaque passage", "Prix nets, sans TVA",
            "Port des Minimes · La Rochelle", "Audit gratuit", "Un interlocuteur unique"]
 
 BUSINESS = {
@@ -37,6 +37,7 @@ BUSINESS = {
         {"@type": "Offer", "itemOffered": {"@type": "Service", "name": n, "url": f"{SITE}{u}"}} for n, u in (
             ("Ménage, repassage, jardinage, petit bricolage et aide informatique à domicile", "/particuliers/"),
             ("Surveillance et entretien de résidences secondaires, ménage de locations saisonnières", "/residences-secondaires/"),
+            ("Nettoyage de canapés, matelas et tapis à domicile", "/canapes-matelas-tapis/"),
             ("Nettoyage de parties communes de copropriétés", "/coproprietes/"),
             ("Nettoyage de bureaux et de cabinets médicaux", "/bureaux/"),
             ("Nettoyage et préparation de bateaux pour professionnels", "/nautique/"),
@@ -85,7 +86,7 @@ def page(path: str, title: str, desc: str, body: str, extra_head: str = "") -> N
   <a class="brand" href="/"><img src="/logo.jpg" alt="Logo Toujours Présent"><span>Toujours Présent</span></a>
   <button class="burger" aria-label="Menu" onclick="document.querySelector('.nav').classList.toggle('open')">☰</button>
   <nav class="nav">{nav}</nav>
-  <a class="btn btn-coral btn-small" href="/contact/">Devis gratuit</a>
+  <a class="btn btn-coral btn-small" href="/reserver/">Réserver</a>
 </div></header>
 <div class="marquee" aria-hidden="true"><div class="marquee-track">{marquee}</div></div>
 <main>
@@ -97,7 +98,7 @@ def page(path: str, title: str, desc: str, body: str, extra_head: str = "") -> N
       <p>Un contrat. Un interlocuteur. Un passage prouvé.</p>
       <a href="tel:{PHONE_HREF}"><b>{PHONE}</b></a><a href="mailto:{MAIL}">{MAIL}</a>
       <p class="muted">Port des Minimes, La Rochelle</p></div>
-    <div><h4>Prestations</h4><a href="/particuliers/">Particuliers</a><a href="/residences-secondaires/">Résidences secondaires</a><a href="/coproprietes/">Copropriétés</a><a href="/bureaux/">Bureaux & cabinets</a>
+    <div><h4>Prestations</h4><a href="/particuliers/">Particuliers</a><a href="/residences-secondaires/">Résidences secondaires</a><a href="/canapes-matelas-tapis/">Canapés, matelas, tapis</a><a href="/reserver/">Réserver en ligne</a><a href="/coproprietes/">Copropriétés</a><a href="/bureaux/">Bureaux & cabinets</a>
       <a href="/nautique/">Nautique B2B</a><a href="/residences/">Résidences</a><a href="/tarifs/">Tarifs</a></div>
     <div><h4>Entreprise</h4><a href="/histoire/">Qui sommes-nous</a><a href="/avantages/">Avantages</a>
       <a href="/ecologie/">Engagement écologique</a><a href="/partenaires/">Partenaires</a><a href="/zone/">Zone d'intervention</a><a href="/histoire/">Qui sommes-nous</a></div>
@@ -190,9 +191,10 @@ def home():
     services = [
         ("01", "Chez vous", "Ménage, repassage, jardinage, petit bricolage, aide informatique. Le même intervenant, chaque semaine.", "/particuliers/"),
         ("02", "Résidences secondaires", "Surveillance avec photos, ouverture et fermeture de saison, ménage avant votre arrivée ou entre deux locations.", "/residences-secondaires/"),
-        ("03", "Copropriétés", "Halls, escaliers, ascenseurs, locaux poubelles. Le gestionnaire reçoit la preuve de chaque passage.", "/coproprietes/"),
-        ("04", "Bureaux & cabinets", "Bureaux, cabinets médicaux, coworkings. Passages hors horaires, produits éco-certifiés.", "/bureaux/"),
-        ("05", "Nautique B2B", "Nettoyage, préparation et surveillance de flottes pour concessionnaires et loueurs.", "/nautique/"),
+        ("03", "Canapés, matelas, tapis", "Nettoyage en profondeur chez vous, par injection-extraction. Prix fixes, dès 45 €.", "/canapes-matelas-tapis/"),
+        ("04", "Copropriétés", "Halls, escaliers, ascenseurs, locaux poubelles. Le gestionnaire reçoit la preuve de chaque passage.", "/coproprietes/"),
+        ("05", "Bureaux & cabinets", "Bureaux, cabinets médicaux, coworkings. Passages hors horaires, produits éco-certifiés.", "/bureaux/"),
+        ("06", "Nautique B2B", "Nettoyage, préparation et surveillance de flottes pour concessionnaires et loueurs.", "/nautique/"),
     ]
     cards = "".join(f'<a class="card" href="{h}"><span class="num">{n}</span><h3>{e(t)}</h3><p>{e(d)}</p>'
                     f'<span class="go">Découvrir →</span></a>' for n, t, d, h in services)
@@ -381,12 +383,15 @@ def multiservices():
             "Ménage à domicile, jardinage, bricolage à La Rochelle · Toujours Présent",
             "Ménage et repassage 28 €/h, jardinage 35 €/h, petit bricolage et aide informatique 40 €/h à La Rochelle. "
             "Même intervenant chaque semaine, compte rendu après chaque passage, prix nets.",
-            price_table([("Ménage, repassage, courses (2 h minimum)", "28 € / heure"),
-                         ("Petit jardinage (2 h minimum)", "35 € / heure"),
-                         ("Petit bricolage (2 h maximum par intervention, fournitures en plus)", "40 € / heure"),
-                         ("Aide informatique à domicile (1 h minimum)", "40 € / heure"),
+            price_table([("Ménage et repassage : passage de 2 h (chaque semaine ou tous les 15 jours)", "56 € le passage"),
+                         ("Ménage et repassage : passage de 3 h", "84 € le passage"),
                          ("Grand ménage d'un appartement", "180 €"),
-                         ("Remise en état fin de bail : studio / T2 / T3", "150 € / 210 € / 280 €")]))
+                         ("Remise en état fin de bail : studio / T2 / T3", "150 € / 210 € / 280 €"),
+                         ("Jardin : forfait 2 h (tonte, taille, désherbage)", "70 €"),
+                         ("Petit bricolage : intervention 1 h / 2 h (fournitures en plus)", "40 € / 80 €"),
+                         ("Aide informatique à domicile : séance d'1 h", "40 €"),
+                         ("Canapé, matelas, tapis", "dès 45 € (voir la page dédiée)")]) +
+            '<section class="block"><div class="wrap" style="text-align:center"><a class="btn btn-coral" href="/reserver/">Réserver en ligne en 2 minutes</a></div></section>')
     service("/residences-secondaires/", "Propriétaires · Île de Ré · La Rochelle", "Votre résidence<br>secondaire, surveillée",
             "Vous êtes loin, nous sommes à côté. Passages réguliers avec photos, ouverture et fermeture de saison, ménage avant votre arrivée ou entre deux locations.",
             [("Veille avec photos", "Aération, contrôle des fuites et des volets, relevé du courrier, photos envoyées après chaque passage."),
@@ -410,6 +415,93 @@ def multiservices():
                          ("Île de Ré et hors agglomération", "+15 € par passage")]))
 
 
+def textiles():
+    service("/canapes-matelas-tapis/", "Particuliers et professionnels", "Canapés, matelas<br>&amp; tapis",
+            "Nettoyage en profondeur chez vous, par injection-extraction : on injecte, on brosse, on aspire la saleté et l'humidité. Taches, odeurs, acariens : votre textile retrouve sa couleur. Prix fixes, sans surprise.",
+            [("Canapés et fauteuils", "Tissu et microfibre, assise, dossier, coussins, accoudoirs."),
+             ("Matelas", "Nettoyage et assainissement des deux faces si besoin."),
+             ("Tapis et moquettes", "Nettoyage en profondeur sur place."),
+             ("Sans vous déplacer", "Nous venons avec tout le matériel ; il faut seulement une prise électrique."),
+             ("Séchage rapide", "Comptez quelques heures selon la matière et l'aération."),
+             ("Le prix est confirmé avant", "Envoyez une photo par WhatsApp : nous confirmons le tarif selon l'état réel.")],
+            ["06-interieur-apres-passage", "05-meme-evier-meme-robinet"],
+            [("Quelles matières nettoyez-vous ?", "Tissus, microfibres et la plupart des textiles d'ameublement. Pour le cuir, le velours fragile ou une étiquette « nettoyage à sec uniquement », nous vous le disons avant, après photo."),
+             ("Toutes les taches partent-elles ?", "La plupart, mais pas toutes : certaines taches anciennes ou décolorations restent. Nous vous prévenons avant de commencer."),
+             ("Combien de temps pour sécher ?", "En général quelques heures, selon la matière, la température et l'aération de la pièce."),
+             ("Où intervenez-vous ?", "La Rochelle et son agglomération, Châtelaillon et l'Île de Ré (supplément de 15 € pour l'île).")],
+            "Nettoyage de canapé, matelas et tapis à domicile à La Rochelle · Toujours Présent",
+            "Nettoyage de canapé à domicile à La Rochelle dès 75 €, fauteuil 45 €, matelas dès 70 €, tapis dès 55 €. "
+            "Injection-extraction, prix fixes confirmés sur photo. Réservation en ligne.",
+            price_table([("Fauteuil", "45 €"), ("Canapé 2 places", "75 €"), ("Canapé 3 places", "95 €"), ("Canapé d'angle", "125 €"),
+                         ("Matelas 1 place / 2 places", "70 € / 85 €"), ("Tapis (jusqu'à 4 m²)", "55 €"),
+                         ("Île de Ré", "+15 €")]) +
+            '<section class="block"><div class="wrap" style="text-align:center"><a class="btn btn-coral" href="/reserver/">Réserver en ligne</a></div></section>')
+
+
+OFFRES = [("Particuliers", ["Ménage et repassage : passage de 2 h (56 €)", "Ménage et repassage : passage de 3 h (84 €)", "Grand ménage d'un appartement (180 €)",
+                           "Remise en état fin de bail (150 à 280 €)", "Jardin : forfait 2 h (70 €)", "Petit bricolage : 1 h (40 €)", "Petit bricolage : 2 h (80 €)",
+                           "Aide informatique : 1 h (40 €)"]),
+          ("Canapés, matelas, tapis", ["Fauteuil (45 €)", "Canapé 2 places (75 €)", "Canapé 3 places (95 €)", "Canapé d'angle (125 €)",
+                                       "Matelas 1 place (70 €)", "Matelas 2 places (85 €)", "Tapis jusqu'à 4 m² (55 €)"]),
+          ("Résidences secondaires et locations", ["Veille 2 passages/mois (49 €/mois)", "Veille hebdomadaire (89 €/mois)",
+                                                   "Ouverture ou fermeture de saison (120 €)", "Ménage entre deux séjours T1-T2 (55 €)",
+                                                   "Ménage entre deux séjours T3 (75 €)", "Remise des clés + état des lieux photo (20 €)"]),
+          ("Professionnels", ["Audit gratuit (copropriété, bureaux, bateaux)"])]
+
+
+def reserver():
+    opts = "".join(f'<optgroup label="{e(g)}">' + "".join(f"<option>{e(o)}</option>" for o in items) + "</optgroup>" for g, items in OFFRES)
+    body = f"""
+{page_head("Réservation en ligne", "Réservez<br>en 2 minutes.", "Choisissez votre prestation, une date et un créneau. Nous vous rappelons ou vous envoyons un SMS pour confirmer.")}
+<section class="block"><div class="wrap story" style="align-items:start">
+  <form class="form" action="{FORMSPREE}" method="POST">
+    <input type="hidden" name="_subject" value="RÉSERVATION en ligne — site Toujours Présent">
+    <label class="full">1. Votre prestation
+      <select name="prestation" required><option value="">Choisir</option>{opts}</select></label>
+    <label>2. Date souhaitée<input name="date" type="date" required></label>
+    <label>Créneau
+      <select name="creneau" required><option value="">Choisir</option><option>Matin (9 h)</option><option>Après-midi (14 h)</option><option>Peu importe</option></select></label>
+    <label class="full">3. Adresse de l'intervention<input name="adresse" required autocomplete="street-address" placeholder="Numéro, rue, ville"></label>
+    <label>Fréquence
+      <select name="frequence"><option>Une seule fois</option><option>Chaque semaine</option><option>Tous les 15 jours</option><option>Chaque mois</option></select></label>
+    <label>Surface ou détail<input name="detail" placeholder="Ex. : T3 de 65 m², canapé d'angle tissu"></label>
+    <label>4. Nom et prénom<input name="nom" required autocomplete="name"></label>
+    <label>Téléphone<input name="telephone" type="tel" required autocomplete="tel"></label>
+    <label class="full">E-mail<input name="email" type="email" required autocomplete="email"></label>
+    <label class="full">Accès, animaux, remarques<textarea name="message" rows="4" placeholder="Code, étage, clés à récupérer, animaux…"></textarea></label>
+    <label class="full" style="flex-direction:row;align-items:flex-start;gap:10px;font-weight:400"><input type="checkbox" name="accord_rappel" value="oui" required style="margin-top:4px">
+      J'accepte d'être rappelé(e) par Toujours Présent au sujet de cette demande.</label>
+    <button class="btn btn-coral full" type="submit">Envoyer ma réservation</button>
+    <p class="muted full" style="margin:0;font-size:14px">Prix nets (TVA non applicable, art. 293 B du CGI). Le rendez-vous est confirmé par téléphone ou SMS. Pour un canapé ou un matelas, une photo par WhatsApp nous permet de confirmer le prix.</p>
+  </form>
+  <div>
+    <span class="eyebrow">Comment ça se passe</span>
+    <div class="pillars" style="grid-template-columns:1fr">
+      <div class="pillar"><b>1. Vous réservez</b>Prestation, date, créneau : 2 minutes.</div>
+      <div class="pillar"><b>2. Nous confirmons</b>Par téléphone ou SMS, le jour même ou le lendemain.</div>
+      <div class="pillar"><b>3. Nous intervenons</b>Toujours la même personne pour les prestations régulières.</div>
+      <div class="pillar"><b>4. Vous recevez la preuve</b>Un compte rendu après chaque passage. Pas au niveau : on revient, sans frais.</div>
+    </div>
+    <p style="margin-top:22px"><a class="btn btn-line" href="https://wa.me/{PHONE_HREF.lstrip('+')}">Envoyer une photo sur WhatsApp</a></p>
+    <p><a href="tel:{PHONE_HREF}"><b>{PHONE}</b></a></p>
+  </div>
+</div></section>"""
+    page("/reserver/", "Réserver un ménage, un nettoyage de canapé ou de matelas à La Rochelle · Toujours Présent",
+         "Réservation en ligne en 2 minutes : ménage à domicile, grand ménage, canapé, matelas, tapis, jardin, bricolage, "
+         "résidence secondaire. Prix fixes, confirmation par téléphone ou SMS.", body)
+
+
+def merci():
+    body = f"""
+{page_head("C'est noté", "Merci,<br>on s'en occupe.", "Votre demande est bien arrivée. Nous vous rappelons ou vous envoyons un SMS pour confirmer, en général le jour même.")}
+<section class="block"><div class="wrap" style="text-align:center">
+  <p>Une urgence ou une photo à envoyer ?</p>
+  <p><a class="btn btn-coral" href="tel:{PHONE_HREF}">{PHONE}</a> <a class="btn btn-line" href="https://wa.me/{PHONE_HREF.lstrip('+')}">WhatsApp</a></p>
+  <p><a href="/">Retour à l'accueil</a></p>
+</div></section>"""
+    page("/merci/", "Merci · Toujours Présent", "Votre demande a bien été reçue.", body, '<meta name="robots" content="noindex">')
+
+
 def contact():
     body = f"""
 {page_head("Audit gratuit", "Parlons de<br>votre site.", "Un formulaire, un rappel sous 24 heures. L'audit dure 20 minutes sur place et ne vous engage à rien.")}
@@ -417,7 +509,7 @@ def contact():
   <form class="form" action="{FORMSPREE}" method="POST">
     <input type="hidden" name="_subject" value="Demande d'audit — site Toujours Présent">
     <label>Vous êtes
-      <select name="profil" required><option value="">Choisir</option><option>Syndic / gestionnaire de copropriété</option>
+      <select name="profil" required><option value="">Choisir</option><option>Particulier</option><option>Propriétaire de résidence secondaire / location</option><option>Syndic / gestionnaire de copropriété</option>
       <option>Conseil syndical</option><option>Bureau / cabinet / coworking</option><option>Concessionnaire / loueur / chantier naval</option>
       <option>Logements d'entreprise</option><option>Autre</option></select></label>
     <label>Société<input name="societe" autocomplete="organization"></label>
@@ -433,7 +525,7 @@ def contact():
     <h2 class="display" style="font-size:48px;margin:10px 0 18px">Un seul numéro.</h2>
     <p><a class="btn btn-coral" href="tel:{PHONE_HREF}">{PHONE}</a></p>
     <p><a href="mailto:{MAIL}">{MAIL}</a><br><a href="https://wa.me/{PHONE_HREF.lstrip('+')}">WhatsApp</a></p>
-    <p class="muted">Port des Minimes, La Rochelle. Interventions à La Rochelle, Île de Ré, Rochefort, Royan, Niort ; Nantes, Bordeaux et Paris sur demande.</p>
+    <p class="muted">Port des Minimes, La Rochelle. Particuliers : La Rochelle, agglomération et Île de Ré. Professionnels : jusqu'à Rochefort, Royan et Niort.<br><a href="/reserver/"><b>Réserver une prestation en ligne →</b></a></p>
   </div>
 </div></section>"""
     page("/contact/", "Demander un audit gratuit · Toujours Présent",
@@ -587,12 +679,12 @@ def main():
     for f in ("logo.jpg", "favicon.ico", "icon-192.png", "icon-512.png", "apple-touch-icon.png", "site.webmanifest", "vercel.json", "robots.txt", "llms.txt", "google5870c2e27db977e5.html"):
         if (ROOT / f).exists():
             shutil.copy(ROOT / f, OUT / f)
-    keep = {"", "coproprietes", "bureaux", "nautique", "residences", "contact", "particuliers", "residences-secondaires"}
+    keep = {"", "coproprietes", "bureaux", "nautique", "residences", "contact", "particuliers", "residences-secondaires", "canapes-matelas-tapis", "reserver", "merci"}
     for p in sorted(OLD.rglob("index.html")):
         rel = str(p.parent.relative_to(OLD)).replace(".", "")
         if rel not in keep and not rel.startswith("blog"):
             from_old(rel)
-    home(); services(); multiservices(); contact(); blog()
+    home(); services(); multiservices(); textiles(); reserver(); merci(); contact(); blog()
     for name, data in kept.items():  # files added by AI SEO Crew, never overwrite a generated page
         dest = ROOT / name
         if not dest.exists():
