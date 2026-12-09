@@ -103,7 +103,7 @@ def page(path: str, title: str, desc: str, body: str, extra_head: str = "") -> N
     <div><h4>Entreprise</h4><a href="/histoire/">Qui sommes-nous</a><a href="/avantages/">Avantages</a>
       <a href="/ecologie/">Engagement écologique</a><a href="/partenaires/">Partenaires</a><a href="/zone/">Zone d'intervention</a><a href="/histoire/">Qui sommes-nous</a></div>
     <div><h4>Ressources</h4><a href="/blog/">Blog</a><a href="/checklist/">Checklist audit</a>
-      <a href="/contact/">Demander un audit</a></div>
+      <a href="/contact/">Demander un audit</a><a href="/avis/">Avis clients</a></div>
   </div>
   <div class="legal"><span>© 2026 Toujours Présent · Entreprise individuelle · SIRET 984 964 957 00018 ·
     TVA non applicable, art. 293 B du CGI</span>
@@ -263,6 +263,12 @@ def home():
     <div class="step"><b>Passages</b>Toujours la même personne, au rythme convenu.</div>
     <div class="step"><b>Preuve</b>Photos et compte-rendu le jour même. Pas conforme : on revient.</div>
   </div>
+</div></section>
+
+<section class="block"><div class="wrap">
+  <div class="head"><span class="eyebrow">Avis clients</span><h2 class="display">Ils en parlent.</h2></div>
+  {avis_cards(3)}
+  <p style="text-align:center;margin-top:24px"><a class="btn btn-line" href="/avis/">Tous les avis</a> <a class="btn btn-coral" href="{e(AVIS['lien_avis_google'])}" rel="noopener">★ Laisser un avis</a></p>
 </div></section>
 
 <section class="block"><div class="wrap" style="max-width:860px">
@@ -502,6 +508,33 @@ def merci():
     page("/merci/", "Merci · Toujours Présent", "Votre demande a bien été reçue.", body, '<meta name="robots" content="noindex">')
 
 
+AVIS = json.loads((ROOT / "content" / "avis.json").read_text(encoding="utf-8"))
+
+
+def avis_cards(n=None):
+    items = AVIS["avis"][:n] if n else AVIS["avis"]
+    if not items:
+        return '<p class="muted" style="text-align:center">Les premiers avis de nos clients arrivent. Vous êtes client ? Votre avis compte beaucoup pour une entreprise locale.</p>'
+    return '<div class="cards">' + "".join(
+        f'<div class="card"><span class="num">{"★" * int(a.get("note", 5))}</span><p>« {e(a["texte"])} »</p>'
+        f'<span class="go">{e(a["nom"])} · {e(a.get("service", ""))} · {e(a.get("date", ""))}</span></div>' for a in items) + "</div>"
+
+
+def avis_page():
+    note = f'{AVIS["note_google"]}/5 sur Google · {AVIS["nombre_avis"]} avis' if AVIS["nombre_avis"] else "Avis vérifiés sur Google"
+    body = f"""
+{page_head("Avis clients", "Ce que disent<br>nos clients.", note)}
+<section class="block"><div class="wrap">
+  {avis_cards()}
+  <div style="text-align:center;margin-top:34px">
+    <a class="btn btn-coral" href="{e(AVIS['lien_avis_google'])}" rel="noopener">★ Laisser un avis Google</a>
+    <p class="muted" style="margin-top:14px">Vous êtes client ? Votre avis aide une entreprise locale à se faire connaître. Merci !</p>
+  </div>
+</div></section>
+{cta("Envie d'essayer ?", "Réservez en ligne en 2 minutes, ou appelez-nous.")}"""
+    page("/avis/", "Avis clients · Toujours Présent, La Rochelle", "Les avis de nos clients sur Toujours Présent : ménage à domicile, canapés, copropriétés, bureaux et bateaux à La Rochelle.", body)
+
+
 def contact():
     body = f"""
 {page_head("Audit gratuit", "Parlons de<br>votre site.", "Un formulaire, un rappel sous 24 heures. L'audit dure 20 minutes sur place et ne vous engage à rien.")}
@@ -679,12 +712,12 @@ def main():
     for f in ("logo.jpg", "favicon.ico", "icon-192.png", "icon-512.png", "apple-touch-icon.png", "site.webmanifest", "vercel.json", "robots.txt", "llms.txt", "google5870c2e27db977e5.html"):
         if (ROOT / f).exists():
             shutil.copy(ROOT / f, OUT / f)
-    keep = {"", "coproprietes", "bureaux", "nautique", "residences", "contact", "particuliers", "residences-secondaires", "canapes-matelas-tapis", "reserver", "merci"}
+    keep = {"", "coproprietes", "bureaux", "nautique", "residences", "contact", "particuliers", "residences-secondaires", "canapes-matelas-tapis", "reserver", "merci", "avis"}
     for p in sorted(OLD.rglob("index.html")):
         rel = str(p.parent.relative_to(OLD)).replace(".", "")
         if rel not in keep and not rel.startswith("blog"):
             from_old(rel)
-    home(); services(); multiservices(); textiles(); reserver(); merci(); contact(); blog()
+    home(); services(); multiservices(); textiles(); reserver(); merci(); avis_page(); contact(); blog()
     for name, data in kept.items():  # files added by AI SEO Crew, never overwrite a generated page
         dest = ROOT / name
         if not dest.exists():
