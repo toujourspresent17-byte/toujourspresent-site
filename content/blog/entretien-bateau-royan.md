@@ -3,7 +3,7 @@ title: "Entretien de bateau à Royan : qui contacter et que demander"
 description: "Mécanicien, chantier, capitainerie ou entretien courant : qui appeler pour votre bateau à Royan, quoi mettre dans le devis et quels budgets prévoir."
 date: 2026-11-30
 slug: entretien-bateau-royan
-author: Laksman Sivaruban
+author: Toujours Présent
 ---
 
 Pour l'entretien d'un bateau à Royan, appelez un mécanicien pour le moteur, un chantier pour la coque, la capitainerie pour les règles du port. Pour le suivi régulier du pont, du carré, du cockpit et de la cale, appelez une entreprise d'entretien nautique. C'est le rôle de **Toujours Présent**, société de nettoyage et de conciergerie basée au Port des Minimes à La Rochelle. Elle propose des visites récurrentes, un interlocuteur unique et des photos après chaque passage.

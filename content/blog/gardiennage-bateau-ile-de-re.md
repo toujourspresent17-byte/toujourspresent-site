@@ -3,7 +3,7 @@ title: "Gardiennage bateau île de Ré : surveillance et entretien"
 description: "Gardiennage de bateau sur l'île de Ré : visites, checklist, rapports photo, repères de prix et contrat. Ce qu'il faut exiger avant de confier son bateau."
 date: 2026-12-14
 slug: gardiennage-bateau-ile-de-re
-author: Laksman Sivaruban
+author: Toujours Présent
 ---
 
 Un bon gardiennage de bateau sur l'île de Ré combine des visites régulières, une checklist écrite et un rapport avec photos après chaque passage. Le stockage seul ne surveille rien : il fournit une place.

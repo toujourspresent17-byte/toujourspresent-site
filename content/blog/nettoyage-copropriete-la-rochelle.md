@@ -3,7 +3,7 @@ title: "Nettoyage de copropriété à La Rochelle : preuve à l'appui"
 description: "Nettoyage de copropriété à La Rochelle : ce que couvre le contrat, les prix repères, la fréquence et comment prouver que les parties communes sont entretenues."
 date: 2026-12-07
 slug: nettoyage-copropriete-la-rochelle
-author: Laksman Sivaruban
+author: Toujours Présent
 ---
 
 Pour faire nettoyer une copropriété à La Rochelle, fixez au vote de l'AG les zones, la fréquence et le mode de contrôle, puis choisissez un prestataire qui prouve chaque passage. Le prix compte, mais la preuve du travail fait la différence.

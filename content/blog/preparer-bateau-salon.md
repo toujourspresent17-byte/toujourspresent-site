@@ -3,7 +3,7 @@ title: "Préparer un bateau pour un salon nautique"
 description: "Préparer un bateau pour un salon nautique"
 date: 2026-09-10
 slug: preparer-bateau-salon
-author: Laksman Sivaruban
+author: Toujours Présent
 ---
 
 Un salon condense en quelques heures ce qu’un propriétaire attend d’une saison entière : première impression, lecture de coque, accès propre, rien qui dépasse.

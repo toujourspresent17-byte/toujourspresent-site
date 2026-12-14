@@ -3,7 +3,7 @@ title: "Changer d'entreprise de nettoyage en copropriété : avant l'AG"
 description: "Changer d'entreprise de nettoyage en copropriété : qui décide, quel préavis, quelle majorité, et un calendrier à rebours pour ne pas payer une année de plus."
 date: 2026-12-08
 slug: changer-entreprise-nettoyage-copropriete
-author: Laksman Sivaruban
+author: Toujours Présent
 ---
 
 Pour changer d'entreprise de nettoyage en copropriété, partez de la date limite de préavis, pas de la date de l'AG. Lisez le contrat, constituez un dossier de preuves, comparez au moins deux devis, faites voter la résolution, puis faites résilier par le syndic en recommandé. Un vote favorable ne met fin à rien tout seul.

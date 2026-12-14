@@ -3,7 +3,7 @@ title: "Gérer une flotte avec un seul interlocuteur"
 description: "Gérer une flotte avec un seul interlocuteur"
 date: 2026-09-14
 slug: flotte-interlocuteur-unique
-author: Laksman Sivaruban
+author: Toujours Présent
 ---
 
 Une flotte produit des messages. Clés, créneaux, aléas météo, unité qui rentre plus tôt. Le bruit commence quand trois numéros se répondent.

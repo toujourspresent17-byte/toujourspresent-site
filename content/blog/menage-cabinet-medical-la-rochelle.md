@@ -4,7 +4,7 @@ description: "Cabinet médical, paramédical ou dentaire : quelles zones entrete
 date: 2026-11-30
 slug: menage-cabinet-medical-la-rochelle
 seo_title: "Ménage de cabinet médical à La Rochelle"
-author: Laksman Sivaruban
+author: Toujours Présent
 ---
 
 Un cabinet médical ne se nettoie pas comme un bureau. Les patients touchent les mêmes surfaces toute la journée, la salle d'attente se remplit et se vide, et le ménage ne doit jamais gêner une consultation. Voici comment organiser l'entretien d'un cabinet à La Rochelle, et ce qu'il faut exiger d'un prestataire.

@@ -3,7 +3,7 @@ title: "Ménage des parties communes : 6 questions à poser à votre prestataire
 description: "Syndics et conseils syndicaux : les 6 questions qui séparent un prestataire de ménage fiable d'un prestataire qu'on découvre en assemblée générale."
 date: 2026-11-30
 slug: menage-parties-communes-questions-syndic
-author: Laksman Sivaruban
+author: Toujours Présent
 ---
 
 Le ménage des parties communes est l'un des premiers sujets de reproche en assemblée générale. Pourtant, il se choisit souvent sur un seul critère : le prix. Six questions suffisent pour savoir à qui vous confiez vos halls et vos escaliers.

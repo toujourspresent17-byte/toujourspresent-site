@@ -4,7 +4,7 @@ description: "Prestations ponctuelles à La Rochelle et alentours, à prix fixe 
 date: 2026-12-07
 slug: menage-a-la-demande-la-rochelle-prix
 seo_title: "Ménage à la demande La Rochelle : prix fixes, devis sous 48 h"
-author: Laksman Sivaruban
+author: Toujours Présent
 ---
 
 Un état des lieux dans trois jours, un appartement à rendre impeccable avant une vente, une rotation entre deux locataires saisonniers, une vitrine à faire briller avant les fêtes : Toujours Présent intervient **à la demande**, sans contrat, à La Rochelle et alentours.

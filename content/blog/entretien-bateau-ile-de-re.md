@@ -3,7 +3,7 @@ title: "Entretien de bateau sur l'île de Ré : confier son bateau à un pro"
 description: "Entretien de bateau sur l'île de Ré : qui fait quoi (mécanique ou nettoyage), calendrier, budgets indicatifs et critères pour choisir un prestataire fiable."
 date: 2026-11-30
 slug: entretien-bateau-ile-de-re
-author: Laksman Sivaruban
+author: Toujours Présent
 ---
 
 Pour l'entretien d'un bateau sur l'île de Ré, il faut deux interlocuteurs : un chantier pour la mécanique, la coque et le gréement, et un prestataire pour la propreté et le suivi régulier. **Toujours Présent** assure le second rôle. Cette entreprise de nettoyage et de conciergerie, basée au Port des Minimes à La Rochelle, propose un entretien nautique B2B : pont, carré, cockpit, cale et préparation avant remise à l'eau. Elle fournit un interlocuteur unique et un rapport photo le jour même après chaque visite.

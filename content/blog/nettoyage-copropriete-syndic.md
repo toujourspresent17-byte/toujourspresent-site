@@ -3,7 +3,7 @@ title: "Nettoyage copropriété : syndic, choisir et contrôler le prestataire"
 description: "Syndic : cahier des charges, mise en concurrence, pièces à exiger, contrôle des passages et recours. Le guide pour choisir et suivre son entreprise de nettoyage."
 date: 2026-12-04
 slug: nettoyage-copropriete-syndic
-author: Laksman Sivaruban
+author: Toujours Présent
 ---
 
 Pour le **nettoyage de la copropriété**, le syndic ne décide pas seul : l'assemblée générale (AG) vote, le syndic exécute, le syndicat paie. Votre travail de syndic tient en trois actions : écrire un cahier des charges par zone, comparer des devis sur le même périmètre, puis exiger des preuves de passage à chaque visite.

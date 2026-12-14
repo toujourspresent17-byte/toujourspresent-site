@@ -3,7 +3,7 @@ title: "Nettoyage des parties communes : qui paie, locataire ou propriétaire ?"
 description: "Nettoyage des parties communes et locataires : qui organise, qui finance, qui rembourse. Charges récupérables, contestation, démarches et contrat de nettoyage."
 date: 2026-12-02
 slug: nettoyage-parties-communes-locataires
-author: Laksman Sivaruban
+author: Toujours Présent
 ---
 
 Le propriétaire (ou le syndicat de copropriétaires) organise et finance le nettoyage des parties communes. Le locataire n'a aucune obligation de faire le ménage. Il rembourse seulement l'entretien courant, via les charges récupérables. Les travaux restent à la charge du propriétaire.

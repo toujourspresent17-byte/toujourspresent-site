@@ -4,7 +4,7 @@ description: "Combien coûte le ménage des parties communes d'une copropriété
 date: 2026-12-01
 slug: prix-nettoyage-parties-communes-immeuble
 seo_title: "Prix nettoyage parties communes immeuble : tarifs 2026"
-author: Laksman Sivaruban
+author: Toujours Présent
 ---
 
 Le prix du nettoyage des parties communes est souvent la première question d'un syndic ou d'un conseil syndical. Beaucoup d'entreprises répondent « sur devis ». Nous préférons afficher nos repères : vous savez à quoi vous attendre avant même de nous appeler.
@@ -54,4 +54,4 @@ Nous visitons l'immeuble gratuitement, en 20 minutes, avec le gestionnaire ou un
 
 Nous intervenons à La Rochelle, Aytré, Lagord, Périgny, Puilboreau, Châtelaillon-Plage, sur l'Île de Ré et à Rochefort.
 
-**Appelez Laksman Sivaruban au 07 83 47 65 70** ou écrivez à contact@toujourspresent.com.
+**Appelez-nous au 07 83 47 65 70** ou écrivez à contact@toujourspresent.com.

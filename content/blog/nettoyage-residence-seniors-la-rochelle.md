@@ -4,7 +4,7 @@ description: "Entreprise de nettoyage pour résidences services seniors à La Ro
 date: 2026-12-02
 slug: nettoyage-residence-seniors-la-rochelle
 seo_title: "Nettoyage résidence seniors La Rochelle : prestataire de confiance"
-author: Laksman Sivaruban
+author: Toujours Présent
 ---
 
 Dans une résidence seniors, la propreté n'est pas une question d'image : c'est une question de santé. Les résidents touchent les mêmes rampes, les mêmes poignées et les mêmes boutons d'ascenseur plusieurs fois par jour, et les familles jugent la résidence dès le hall d'entrée.

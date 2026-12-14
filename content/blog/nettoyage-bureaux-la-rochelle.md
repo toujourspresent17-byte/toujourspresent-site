@@ -3,7 +3,7 @@ title: "Nettoyage de bureaux à La Rochelle : choisir un prestataire fiable"
 description: "Nettoyage bureaux La Rochelle : ce que couvre le service, ce qui fait varier le prix, les critères pour choisir et les preuves à exiger après chaque visite."
 date: 2026-11-30
 slug: nettoyage-bureaux-la-rochelle
-author: Laksman Sivaruban
+author: Toujours Présent
 ---
 
 Pour le **nettoyage de bureaux à La Rochelle**, choisissez un prestataire qui audite vos locaux avant de donner un prix, vous donne un seul interlocuteur et prouve chaque passage. Le reste (produits, planning, tarif) découle de ces trois points.

@@ -3,7 +3,7 @@ title: "Devis de nettoyage pour l'AG : ce que le syndic doit joindre"
 description: "Devis nettoyage copropriété assemblée générale : pièces à joindre à la convocation, nombre de devis, majorité et checklist d'un devis votable."
 date: 2026-12-09
 slug: devis-nettoyage-copropriete-assemblee-generale
-author: Laksman Sivaruban
+author: Toujours Présent
 ---
 
 Pour faire voter un contrat de nettoyage en assemblée générale, le syndic joint à la convocation les conditions essentielles du contrat et les devis proposés, au moins 21 jours avant la réunion. Le vote se fait à la majorité simple de l'article 24. Un devis vague ou isolé expose la résolution à la contestation.

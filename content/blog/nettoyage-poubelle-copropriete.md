@@ -3,7 +3,7 @@ title: "Nettoyage poubelle copropriété : fréquence et responsabilités"
 description: "Nettoyage du local poubelles en copropriété : ce que dit la règle, quelle fréquence viser, qui est responsable, qui paie et comment vérifier le travail."
 date: 2026-12-01
 slug: nettoyage-poubelle-copropriete
-author: Laksman Sivaruban
+author: Toujours Présent
 ---
 
 Le local poubelles d'une copropriété doit être nettoyé et désinfecté « aussi souvent que nécessaire », et au moins une fois par an. Aucun texte ne fixe un nombre de passages. La fréquence se décide en assemblée générale, dans le contrat, et se vérifie sur preuve. Le syndic est responsable de l'entretien, et le coût est réparti en charges de copropriété.

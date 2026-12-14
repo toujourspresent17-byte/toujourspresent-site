@@ -4,7 +4,7 @@ description: "Ménage de fin de bail et remise en état entre deux locataires à
 date: 2026-12-02
 slug: remise-en-etat-logement-entre-locataires-la-rochelle
 seo_title: "Ménage fin de bail La Rochelle : remise en état sous 48 h"
-author: Laksman Sivaruban
+author: Toujours Présent
 ---
 
 Le locataire rend les clés mardi, le suivant entre vendredi. Entre les deux, il faut un logement impeccable, et une preuve de son état pour l'état des lieux d'entrée.

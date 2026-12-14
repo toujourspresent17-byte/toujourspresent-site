@@ -3,7 +3,7 @@ title: "Nettoyage de coque : les gestes sobres"
 description: "Nettoyage de coque : les gestes sobres"
 date: 2026-09-12
 slug: nettoyage-coque-ecologique
-author: Laksman Sivaruban
+author: Toujours Présent
 ---
 
 La coque vit dans un milieu qui n’aime ni le trop-plein de chimie ni le bricolage agressif. Sobriété ici veut dire dosage, et savoir s’arrêter.

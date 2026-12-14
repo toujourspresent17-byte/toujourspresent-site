@@ -3,7 +3,7 @@ title: "Ménage des parties communes d'un immeuble : quoi, et à quelle fréquen
 description: "Ménage des parties communes d'un immeuble : tâches zone par zone, fréquences repères, contrat, coût, charges et contrôle de la qualité, en un guide."
 date: 2026-12-12
 slug: menage-parties-communes-immeuble
-author: Laksman Sivaruban
+author: Toujours Présent
 ---
 
 Le ménage des parties communes d'un immeuble couvre le hall, les escaliers, les couloirs, l'ascenseur et le local poubelles. Aucun texte n'impose de fréquence : le repère courant est une fois par semaine pour les escaliers et couloirs, plus souvent pour les zones à fort passage. C'est l'assemblée générale qui fixe le rythme en votant le contrat.

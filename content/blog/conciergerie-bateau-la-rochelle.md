@@ -3,7 +3,7 @@ title: "Conciergerie bateau à La Rochelle : ce qu'elle inclut vraiment"
 description: "Conciergerie bateau à La Rochelle : tâches incluses, hors forfait, fourchettes de prix et méthode pour vérifier chaque visite avec des preuves photo."
 date: 2026-11-30
 slug: conciergerie-bateau-la-rochelle
-author: Laksman Sivaruban
+author: Toujours Présent
 ---
 
 Une conciergerie bateau s'occupe de votre navire quand vous n'êtes pas là : contrôles, nettoyage, préparation. À La Rochelle, la bonne question n'est pas le nom du forfait, mais la liste exacte des tâches et la preuve de chaque visite.

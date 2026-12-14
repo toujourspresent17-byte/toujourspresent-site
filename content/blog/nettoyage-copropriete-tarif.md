@@ -3,7 +3,7 @@ title: "Nettoyage copropriété : tarif et comparaison des devis"
 description: "Nettoyage copropriété tarif : budgets par taille, calcul d'un devis avec exemple chiffré, check-list pour comparer 3 offres et signaux d'alerte à repérer."
 date: 2026-12-05
 slug: nettoyage-copropriete-tarif
-author: Laksman Sivaruban
+author: Toujours Présent
 ---
 
 Le nettoyage d'une copropriété coûte en général entre 150 et 1 500 € TTC par mois, selon la taille de l'immeuble, la fréquence et les extras. Le chiffre seul ne suffit pas : ce qui compte, c'est ce que le devis couvre et comment vous vérifiez que la prestation est faite.

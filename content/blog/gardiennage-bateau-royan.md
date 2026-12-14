@@ -3,7 +3,7 @@ title: "Gardiennage de bateau à Royan : options et tarifs à comparer"
 description: "Gardiennage de bateau à Royan : à flot, à terre, hangar ou port à sec. Comparez les options, les repères de prix et les critères pour bien choisir."
 date: 2026-11-30
 slug: gardiennage-bateau-royan
-author: Laksman Sivaruban
+author: Toujours Présent
 ---
 
 Le gardiennage d'un bateau à Royan, c'est la surveillance et le soin réguliers du bateau, distincts de la place de port. Quatre formules existent : à flot, à terre, en hangar, en port à sec. Les [tarifs 2026 du port de plaisance de Royan](https://documents-publics.agglo-royan.fr/nuxeo/nxfile/default/6ffe6048-a50c-44e5-9018-1580cec00e2d/blobholder:0/99_DE-REGIST%20DELIB%20CS-251210-03%20TARIFS%202026%20DU%20PORT%20DE%20PLAISANCE%20DE%20ROYAN%20%20.pdf) fixent la place, pas les visites.

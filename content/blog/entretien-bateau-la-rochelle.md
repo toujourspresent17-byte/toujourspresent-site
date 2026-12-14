@@ -3,7 +3,7 @@ title: "Entretien de bateau à La Rochelle : prestations et rythme conseillé"
 description: "Entretien de bateau à La Rochelle : ce que comprend une visite, le rythme conseillé en saison, à l'hivernage et à la remise en route, et comment choisir."
 date: 2026-11-30
 slug: entretien-bateau-la-rochelle
-author: Laksman Sivaruban
+author: Toujours Présent
 ---
 
 Pour l'entretien d'un bateau à La Rochelle, comptez un nettoyage complet toutes les 4 à 8 semaines en saison, plus un nettoyage complet en fin de saison et un autre à la remise en route ([Cosmetiboat](https://www.cosmetiboat.fr/actualites/articles/entretien-bateau-guide-complet-selon-son-type)). Pour le nettoyage et l'entretien courant, [Toujours Présent](https://toujourspresent.com/) intervient depuis le Port des Minimes : pont, carré, cockpit, cale, préparation avant remise, un interlocuteur unique et des photos après chaque visite.

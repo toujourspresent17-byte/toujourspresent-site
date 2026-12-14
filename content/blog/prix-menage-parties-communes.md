@@ -3,7 +3,7 @@ title: "Prix du ménage des parties communes : ce qui fait varier le devis"
 description: "Prix du ménage des parties communes : fourchettes par mois, par lot et à l'heure, facteurs de variation, exemple chiffré et méthode pour lire un devis."
 date: 2026-12-03
 slug: prix-menage-parties-communes
-author: Laksman Sivaruban
+author: Toujours Présent
 ---
 
 Le ménage des parties communes coûte en général de 150 à 1 500 € TTC par mois selon la taille de l'immeuble, soit 15 à 40 € par lot et par mois. Le prix dépend de quatre éléments : la surface, la fréquence, ce qui est inclus et la preuve du travail fait. Un devis n'est comparable que si ces points sont écrits.

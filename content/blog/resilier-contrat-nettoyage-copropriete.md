@@ -3,7 +3,7 @@ title: "Résilier le contrat de nettoyage de la copropriété : guide"
 description: "Préavis, vote en AG, lettre en LRAR, résiliation pour faute et transition sans trou de service : les étapes pour résilier un contrat de nettoyage de copropriété."
 date: 2026-12-10
 slug: resilier-contrat-nettoyage-copropriete
-author: Laksman Sivaruban
+author: Toujours Présent
 ---
 
 Pour résilier un contrat de nettoyage de copropriété, relisez d'abord la date d'échéance et le préavis, faites mandater le syndic si votre contrat l'exige, puis envoyez la lettre en recommandé avant la limite. Un vote en AG ne résilie rien à lui seul. Il autorise le syndic à agir.

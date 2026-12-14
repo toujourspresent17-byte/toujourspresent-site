@@ -3,7 +3,7 @@ title: "Société de nettoyage à La Rochelle : bien choisir son prestataire"
 description: "Société de nettoyage à La Rochelle : les critères à vérifier, les lignes d'un devis et les repères de prix pour choisir un prestataire fiable."
 date: 2026-12-11
 slug: societe-de-nettoyage-la-rochelle
-author: Laksman Sivaruban
+author: Toujours Présent
 ---
 
 Pour choisir une société de nettoyage à La Rochelle, exigez trois choses : un audit avant le prix, un interlocuteur unique et des preuves après chaque passage. Ce guide s'adresse aux professionnels, pas aux particuliers.

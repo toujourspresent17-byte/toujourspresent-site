@@ -4,7 +4,7 @@ description: "Syndics, gestionnaires, entreprises : pourquoi demander des photos
 date: 2026-11-30
 slug: rapport-photo-menage-preuve-passage
 seo_title: "Rapport photo de ménage : la preuve à exiger"
-author: Laksman Sivaruban
+author: Toujours Présent
 ---
 
 « C'est fait, faites-nous confiance. » C'est souvent tout ce que reçoit un syndic ou un gestionnaire après un passage de ménage. Quand un copropriétaire se plaint du hall, personne ne peut dire ce qui a été fait, ni quand. Le rapport photo règle ce problème.
