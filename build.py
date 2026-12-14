@@ -173,7 +173,7 @@ FAQ_HOME = [
     ("Et si le travail n'est pas au niveau ?", "Nous revenons, sans frais."),
     ("Faut-il s'engager ?", "L'audit et le devis sont gratuits et sans engagement. Le contrat se résilie avec un mois de préavis."),
     ("Où intervenez-vous ?", "La Rochelle et son agglomération (Lagord, Aytré, Périgny, Puilboreau, Nieul, Châtelaillon), l'Île de Ré et Rochefort. Pour les professionnels, jusqu'à Royan et Niort."),
-    ("Êtes-vous assurés ?", "Oui, responsabilité civile professionnelle en vigueur. L'attestation est jointe au devis."),
+    ("Quels documents fournissez-vous ?", "Notre numéro SIRET figure sur chaque devis ; les documents administratifs vous sont transmis sur simple demande."),
 ]
 FAQ_COPRO = [
     ("Le prix du devis est-il le prix final pour la copropriété ?", FAQ_HOME[0][1]),
