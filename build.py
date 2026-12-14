@@ -444,6 +444,27 @@ def textiles():
             '<section class="block"><div class="wrap" style="text-align:center"><a class="btn btn-coral" href="/reserver/">Réserver en ligne</a></div></section>')
 
 
+def hottes():
+    service("/hottes-restaurants/", "Restaurants · cuisines professionnelles · La Rochelle", "Hottes &amp; conduits<br>dégraissés, attestés",
+            "Dégraissage de la hotte, des filtres et du conduit d'extraction, la nuit ou le jour de fermeture. Photos avant / après sous le même angle et attestation de nettoyage à garder avec votre registre de sécurité.",
+            [("Hotte et filtres", "Dégraissage complet de la hotte, des filtres et du plénum."),
+             ("Conduit d'extraction", "Nettoyage du conduit sur la longueur accessible, jusqu'à l'extracteur quand c'est possible."),
+             ("Sans gêner le service", "Intervention la nuit, tôt le matin ou le jour de fermeture. La cuisine est protégée puis rendue propre."),
+             ("La preuve, à chaque fois", "Photos avant / après sous le même angle, envoyées le jour même."),
+             ("Une attestation écrite", "Date, équipements traités, état constaté, observations : le document que demandent les assureurs et la commission de sécurité."),
+             ("Un rappel avant l'échéance", "Nous vous prévenons quand le prochain nettoyage arrive, vous n'avez plus à y penser.")],
+            ["05-meme-evier-meme-robinet", "07-la-ou-personne-ne-regarde"],
+            [("Le nettoyage des conduits est-il obligatoire ?", "Les établissements recevant du public doivent faire entretenir leurs installations d'extraction de cuisine, au minimum une fois par an pour les conduits selon le règlement de sécurité, et plus souvent selon l'usage. Votre assureur peut aussi l'exiger."),
+             ("Combien ça coûte ?", "Cela dépend de la taille de la hotte, du nombre de filtres et de la longueur du conduit. Envoyez quelques photos : le devis est gratuit."),
+             ("Quand intervenez-vous ?", "En dehors du service : la nuit, tôt le matin ou le jour de fermeture."),
+             ("Que recevez-vous après le passage ?", "Les photos avant / après et une attestation de nettoyage signée."),
+             ("Où intervenez-vous ?", "La Rochelle et son agglomération, Châtelaillon, l'Île de Ré et Rochefort.")],
+            "Dégraissage de hotte et conduit de cuisine professionnelle à La Rochelle · Toujours Présent",
+            "Nettoyage et dégraissage des hottes, filtres et conduits d'extraction des restaurants à La Rochelle. Intervention hors service, photos avant / après et attestation de nettoyage. Devis gratuit sur photo.",
+            '<section class="block"><div class="wrap" style="text-align:center"><p class="muted">Premiers créneaux à partir de janvier 2027.</p>'
+            '<a class="btn btn-coral" href="/contact/">Demander un devis gratuit sur photo</a></div></section>')
+
+
 OFFRES = [("Particuliers", ["Ménage et repassage : passage de 2 h (56 €)", "Ménage et repassage : passage de 3 h (84 €)", "Grand ménage d'un appartement (180 €)",
                            "Remise en état fin de bail (150 à 280 €)", "Jardin : forfait 2 h (70 €)", "Petit bricolage : 1 h (40 €)", "Petit bricolage : 2 h (80 €)",
                            "Aide informatique : 1 h (40 €)"]),
@@ -452,7 +473,7 @@ OFFRES = [("Particuliers", ["Ménage et repassage : passage de 2 h (56 €)", "M
           ("Résidences secondaires et locations", ["Veille 2 passages/mois (49 €/mois)", "Veille hebdomadaire (89 €/mois)",
                                                    "Ouverture ou fermeture de saison (120 €)", "Ménage entre deux séjours T1-T2 (55 €)",
                                                    "Ménage entre deux séjours T3 (75 €)", "Remise des clés + état des lieux photo (20 €)"]),
-          ("Professionnels", ["Audit gratuit (copropriété, bureaux, bateaux)"])]
+          ("Professionnels", ["Audit gratuit (copropriété, bureaux, bateaux)", "Dégraissage hotte et conduit de restaurant (devis sur photo)"])]
 
 
 def reserver():
@@ -712,12 +733,12 @@ def main():
     for f in ("logo.jpg", "favicon.ico", "icon-192.png", "icon-512.png", "apple-touch-icon.png", "site.webmanifest", "vercel.json", "robots.txt", "llms.txt", "google5870c2e27db977e5.html"):
         if (ROOT / f).exists():
             shutil.copy(ROOT / f, OUT / f)
-    keep = {"", "coproprietes", "bureaux", "nautique", "residences", "contact", "particuliers", "residences-secondaires", "canapes-matelas-tapis", "reserver", "merci", "avis"}
+    keep = {"", "coproprietes", "bureaux", "nautique", "residences", "contact", "particuliers", "residences-secondaires", "canapes-matelas-tapis", "hottes-restaurants", "reserver", "merci", "avis"}
     for p in sorted(OLD.rglob("index.html")):
         rel = str(p.parent.relative_to(OLD)).replace(".", "")
         if rel not in keep and not rel.startswith("blog"):
             from_old(rel)
-    home(); services(); multiservices(); textiles(); reserver(); merci(); avis_page(); contact(); blog()
+    home(); services(); multiservices(); textiles(); hottes(); reserver(); merci(); avis_page(); contact(); blog()
     for name, data in kept.items():  # files added by AI SEO Crew, never overwrite a generated page
         dest = ROOT / name
         if not dest.exists():
