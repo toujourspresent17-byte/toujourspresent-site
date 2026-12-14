@@ -224,7 +224,7 @@ def home():
 </div></section>
 
 <section class="block"><div class="wrap story">
-  <div class="portrait"><video src="/media/04-presentation-laksman.mp4" poster="/media/04-presentation-laksman.jpg" controls playsinline preload="none"></video></div>
+  <div class="portrait"><video src="/media/ig/vrai/V5-visite-apres-passage.mp4" poster="/media/visite-apres-passage.jpg" controls playsinline preload="none"></video></div>
   <div>
     <span class="eyebrow">Qui sommes-nous</span>
     <h2 class="display">Bien faire,<br>à visage découvert.</h2>
