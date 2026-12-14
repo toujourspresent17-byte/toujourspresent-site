@@ -19,7 +19,7 @@ e = html.escape
 
 NAV = [("/particuliers/", "Particuliers"), ("/residences-secondaires/", "Résidences secondaires"),
        ("/coproprietes/", "Copropriétés"), ("/bureaux/", "Bureaux"), ("/nautique/", "Nautique"), ("/blog/", "Blog")]
-MARQUEE = ["Réservation en ligne", "Ménage à domicile", "Canapés et matelas", "Jardinage", "Petit bricolage", "Résidences secondaires", "Copropriétés", "Bureaux", "Bateaux", "Rapport photo à chaque passage", "Prix nets, sans TVA",
+MARQUEE = ["Réservation en ligne", "Ménage à domicile", "Canapés et matelas", "Jardinage", "Petit bricolage", "Résidences secondaires", "Copropriétés", "Bureaux", "Bateaux", "Hottes de restaurants", "Rapport photo à chaque passage", "Prix nets, sans TVA",
            "Port des Minimes · La Rochelle", "Audit gratuit", "Un interlocuteur unique"]
 
 BUSINESS = {
@@ -195,6 +195,7 @@ def home():
         ("04", "Copropriétés", "Halls, escaliers, ascenseurs, locaux poubelles. Le gestionnaire reçoit la preuve de chaque passage.", "/coproprietes/"),
         ("05", "Bureaux & cabinets", "Bureaux, cabinets médicaux, coworkings. Passages hors horaires, produits éco-certifiés.", "/bureaux/"),
         ("06", "Nautique B2B", "Nettoyage, préparation et surveillance de flottes pour concessionnaires et loueurs.", "/nautique/"),
+        ("07", "Restaurants", "Dégraissage des hottes, filtres et conduits, hors service. Photos et attestation de nettoyage. Dès 180 €.", "/hottes-restaurants/"),
     ]
     cards = "".join(f'<a class="card" href="{h}"><span class="num">{n}</span><h3>{e(t)}</h3><p>{e(d)}</p>'
                     f'<span class="go">Découvrir →</span></a>' for n, t, d, h in services)
