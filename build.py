@@ -461,7 +461,7 @@ def hottes():
              ("Où intervenez-vous ?", "La Rochelle et son agglomération, Châtelaillon, l'Île de Ré et Rochefort.")],
             "Dégraissage de hotte et conduit de cuisine professionnelle à La Rochelle · Toujours Présent",
             "Nettoyage et dégraissage des hottes, filtres et conduits d'extraction des restaurants à La Rochelle. Intervention hors service, photos avant / après et attestation de nettoyage. Devis gratuit sur photo.",
-            '<section class="block"><div class="wrap" style="text-align:center"><p class="muted">Premiers créneaux à partir de janvier 2027.</p>'
+            '<section class="block"><div class="wrap" style="text-align:center"><p class="muted">Hotte jusqu'à 2 m : 180 € · 2 à 4 m : 260 € · hotte + conduit de moins de 10 m : 390 € · au-delà sur devis. Prix nets, TVA non applicable. Premiers créneaux à partir de janvier 2027.</p>'
             '<a class="btn btn-coral" href="/contact/">Demander un devis gratuit sur photo</a></div></section>')
 
 
