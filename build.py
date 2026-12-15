@@ -19,7 +19,7 @@ e = html.escape
 
 NAV = [("/particuliers/", "Particuliers"), ("/residences-secondaires/", "Résidences secondaires"),
        ("/coproprietes/", "Copropriétés"), ("/bureaux/", "Bureaux"), ("/nautique/", "Nautique"), ("/blog/", "Blog")]
-MARQUEE = ["Réservation en ligne", "Ménage à domicile", "Canapés et matelas", "Jardinage", "Petit bricolage", "Résidences secondaires", "Copropriétés", "Bureaux", "Bateaux", "Hottes de restaurants", "Rapport photo à chaque passage", "Prix nets, sans TVA",
+MARQUEE = ["Réservation en ligne", "Ménage à domicile", "Canapés et matelas", "Jardinage", "Petit bricolage", "Résidences secondaires", "Copropriétés", "Bureaux", "Bateaux", "Hottes de restaurants", "Nettoyages obligatoires", "Multi-sites", "Rapport photo à chaque passage", "Prix nets, sans TVA",
            "Port des Minimes · La Rochelle", "Audit gratuit", "Un interlocuteur unique"]
 
 BUSINESS = {
@@ -195,6 +195,8 @@ def home():
         ("05", "Bureaux & cabinets", "Bureaux, cabinets médicaux, coworkings. Passages hors horaires, produits éco-certifiés.", "/bureaux/"),
         ("06", "Nautique B2B", "Nettoyage, préparation et surveillance de flottes pour concessionnaires et loueurs.", "/nautique/"),
         ("07", "Restaurants", "Dégraissage des hottes, filtres et conduits, hors service. Photos et attestation de nettoyage. Dès 180 €.", "/hottes-restaurants/"),
+        ("08", "Nettoyages obligatoires", "Hottes, locaux poubelles, réservoirs d'eau, cuisines : les nettoyages imposés par la réglementation, avec attestation.", "/nettoyages-obligatoires/"),
+        ("09", "Plusieurs sites", "Réseaux d'agences, franchises, gestionnaires : un seul interlocuteur pour tous vos sites.", "/multi-sites/"),
     ]
     cards = "".join(f'<a class="card" href="{h}"><span class="num">{n}</span><h3>{e(t)}</h3><p>{e(d)}</p>'
                     f'<span class="go">Découvrir →</span></a>' for n, t, d, h in services)
@@ -465,6 +467,51 @@ def hottes():
             '<a class="btn btn-coral" href="/contact/">Demander un devis gratuit sur photo</a></div></section>')
 
 
+def pages_reseau():
+    service("/nettoyages-obligatoires/", "Restaurants · copropriétés · ERP · La Rochelle", "Les nettoyages<br>imposés par la loi",
+            "Certains nettoyages ne sont pas un choix : le règlement de sécurité des établissements recevant du public, le règlement sanitaire départemental ou les règles d'hygiène alimentaire les imposent. Nous les réalisons et nous vous remettons la preuve écrite.",
+            [("Hottes, filtres et conduits de cuisine", "Restaurants, cantines, hôtels, EHPAD : entretien régulier des installations d'extraction. Dégraissage hors service, photos avant / après et attestation de nettoyage. Dès 180 €."),
+             ("Bacs et locaux poubelles", "Copropriétés et restaurants : bacs et local maintenus propres. Sortie et rentrée des bacs dès 80 € par mois, lavage sur devis."),
+             ("Nettoyage de fond des cuisines", "Plan de nettoyage d'hygiène alimentaire : nettoyage complet la nuit ou le jour de fermeture, avec photos."),
+             ("Réservoirs et bâches d'eau", "Vidange, nettoyage et désinfection périodiques, avec un laboratoire partenaire pour le contrôle de l'eau. Sur devis."),
+             ("La preuve écrite", "Pour chaque intervention : date, zones traitées, état constaté, photos. À conserver pour votre assurance ou un contrôle.")],
+            ["07-la-ou-personne-ne-regarde", "05-meme-evier-meme-robinet"],
+            [("Ces nettoyages sont-ils vraiment obligatoires ?", "Oui pour plusieurs d'entre eux : l'entretien des installations d'extraction des cuisines dans les établissements recevant du public, le nettoyage des réservoirs d'eau et l'entretien des locaux poubelles selon le règlement sanitaire du département. Les fréquences exactes dépendent de votre établissement : nous vous les indiquons lors de l'audit."),
+             ("Que se passe-t-il en cas de contrôle ou de sinistre ?", "Votre assureur ou la commission de sécurité peut vous demander la preuve de l'entretien. Nos attestations datées, avec photos, répondent à cette demande."),
+             ("Combien ça coûte ?", "Hotte jusqu'à 2 m : 180 € ; hotte et conduit de moins de 10 m : 390 € ; sortie des bacs : dès 80 € par mois. Le reste sur devis gratuit, souvent sur simple photo."),
+             ("Où intervenez-vous ?", "La Rochelle et son agglomération, Châtelaillon, l'Île de Ré et Rochefort.")],
+            "Nettoyages obligatoires à La Rochelle : hottes, locaux poubelles, réservoirs · Toujours Présent",
+            "Hottes et conduits de cuisine, locaux poubelles, réservoirs d'eau, nettoyage de fond HACCP à La Rochelle : nettoyages imposés par la réglementation, réalisés avec attestation et photos.",
+            '<section class="block"><div class="wrap" style="text-align:center"><a class="btn btn-coral" href="/hottes-restaurants/">Voir le dégraissage des hottes</a> <a class="btn btn-line" href="/contact/">Demander un devis gratuit</a></div></section>')
+    service("/multi-sites/", "Réseaux d'agences · franchises · gestionnaires", "Plusieurs sites.<br>Un seul interlocuteur.",
+            "Vous avez des agences, des cabinets ou des immeubles dans plusieurs villes ? Un seul contrat, un seul interlocuteur, des entreprises locales sélectionnées et la preuve photo de chaque passage, partout.",
+            [("Un seul interlocuteur", "Une personne qui suit tous vos sites, répond et règle les problèmes."),
+             ("Des entreprises locales sélectionnées", "SIRET, assurance, attestation de vigilance URSSAF et avis vérifiés avant chaque mise en place."),
+             ("La même méthode partout", "Même rapport, mêmes photos avant / après, quelle que soit la ville."),
+             ("Un remplaçant prévu", "Si un prestataire ne convient pas, nous le remplaçons, sans que vous ayez à chercher."),
+             ("Un tableau de bord simple", "Chaque mois : passages réalisés, photos, anomalies signalées.")],
+            ["05-meme-evier-meme-robinet", "07-la-ou-personne-ne-regarde"],
+            [("Dans quelles villes ?", "Nous démarrons en Nouvelle-Aquitaine (La Rochelle, Rochefort, Royan, Niort, Saintes, Poitiers) et nous étendons le réseau ville par ville."),
+             ("Qui fait le ménage sur place ?", "À La Rochelle, Toujours Présent. Ailleurs, une entreprise locale sélectionnée, qui applique notre méthode et nos rapports photo."),
+             ("Comment est fixé le prix ?", "Un devis par site, en fonction des surfaces et de la fréquence, regroupé dans un seul contrat."),
+             ("Faut-il s'engager ?", "Le contrat se résilie avec un mois de préavis.")],
+            "Ménage multi-sites : un seul interlocuteur pour toutes vos agences · Toujours Présent",
+            "Réseaux d'agences, franchises, gestionnaires : un seul interlocuteur pour le ménage de tous vos sites, entreprises locales sélectionnées et preuve photo de chaque passage.",
+            '<section class="block"><div class="wrap" style="text-align:center"><p class="muted">Vous êtes une entreprise de nettoyage ? <a href="/devenir-partenaire/"><b>Rejoignez le réseau →</b></a></p></div></section>')
+    service("/devenir-partenaire/", "Entreprises de nettoyage · artisans", "Recevez des clients,<br>sans les chercher.",
+            "Toujours Présent reçoit des demandes d'entreprises qui ont des sites dans plusieurs villes. Nous cherchons des entreprises de nettoyage sérieuses pour les prendre en charge, localement.",
+            [("Des clients qualifiés", "Nous transmettons un besoin précis : surfaces, fréquence, horaires. Vous faites le devis."),
+             ("Une commission simple", "10 % sur les contrats signés, prévue par un contrat écrit. Rien à payer tant que vous ne signez pas."),
+             ("Notre méthode, vos équipes", "Vous intervenez avec vos équipes ; vous envoyez les photos de chaque passage, nous suivons la satisfaction du client."),
+             ("Ce que nous demandons", "SIRET actif, assurance RC Pro, attestation de vigilance URSSAF à jour, et l'envie de prouver votre travail.")],
+            ["06-interieur-apres-passage", "05-meme-evier-meme-robinet"],
+            [("Dans quelles villes cherchez-vous des partenaires ?", "En priorité Rochefort, Royan, Niort, Saintes et Poitiers, puis d'autres villes au fil des demandes."),
+             ("Le client signe avec qui ?", "Avec vous, pour votre prestation ; nous restons l'interlocuteur de suivi."),
+             ("Comment postuler ?", "Par le formulaire de contact (profil « Entreprise de nettoyage ») ou au 07 83 47 65 70.")],
+            "Entreprise de nettoyage : devenez partenaire du réseau Toujours Présent",
+            "Entreprises de nettoyage de Nouvelle-Aquitaine : recevez des clients multi-sites qualifiés, contre une commission de 10 % sur les contrats signés.")
+
+
 OFFRES = [("Particuliers", ["Ménage et repassage : passage de 2 h (56 €)", "Ménage et repassage : passage de 3 h (84 €)", "Grand ménage d'un appartement (180 €)",
                            "Remise en état fin de bail (150 à 280 €)", "Jardin : forfait 2 h (70 €)", "Petit bricolage : 1 h (40 €)", "Petit bricolage : 2 h (80 €)",
                            "Aide informatique : 1 h (40 €)"]),
@@ -565,7 +612,7 @@ def contact():
     <label>Vous êtes
       <select name="profil" required><option value="">Choisir</option><option>Particulier</option><option>Propriétaire de résidence secondaire / location</option><option>Syndic / gestionnaire de copropriété</option>
       <option>Conseil syndical</option><option>Bureau / cabinet / coworking</option><option>Concessionnaire / loueur / chantier naval</option>
-      <option>Logements d'entreprise</option><option>Autre</option></select></label>
+      <option>Logements d'entreprise</option><option>Entreprise multi-sites</option><option>Restaurant (hotte, cuisine)</option><option>Entreprise de nettoyage (partenaire)</option><option>Autre</option></select></label>
     <label>Société<input name="societe" autocomplete="organization"></label>
     <label>Nom et prénom<input name="nom" required autocomplete="name"></label>
     <label>Téléphone<input name="telephone" type="tel" required autocomplete="tel"></label>
@@ -733,12 +780,12 @@ def main():
     for f in ("logo.jpg", "favicon.ico", "icon-192.png", "icon-512.png", "apple-touch-icon.png", "site.webmanifest", "vercel.json", "robots.txt", "llms.txt", "google5870c2e27db977e5.html"):
         if (ROOT / f).exists():
             shutil.copy(ROOT / f, OUT / f)
-    keep = {"", "coproprietes", "bureaux", "nautique", "residences", "contact", "particuliers", "residences-secondaires", "canapes-matelas-tapis", "hottes-restaurants", "reserver", "merci", "avis"}
+    keep = {"", "coproprietes", "bureaux", "nautique", "residences", "contact", "particuliers", "residences-secondaires", "canapes-matelas-tapis", "hottes-restaurants", "nettoyages-obligatoires", "multi-sites", "devenir-partenaire", "reserver", "merci", "avis"}
     for p in sorted(OLD.rglob("index.html")):
         rel = str(p.parent.relative_to(OLD)).replace(".", "")
         if rel not in keep and not rel.startswith("blog"):
             from_old(rel)
-    home(); services(); multiservices(); textiles(); hottes(); reserver(); merci(); avis_page(); contact(); blog()
+    home(); services(); multiservices(); textiles(); hottes(); pages_reseau(); reserver(); merci(); avis_page(); contact(); blog()
     for name, data in kept.items():  # files added by AI SEO Crew, never overwrite a generated page
         dest = ROOT / name
         if not dest.exists():
