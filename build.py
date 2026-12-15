@@ -50,7 +50,28 @@ BUSINESS = {
 }
 
 
+SEO = {
+ "/": ("Nettoyage et ménage à La Rochelle | Toujours Présent", "Entreprise de nettoyage à La Rochelle : ménage à domicile, copropriétés, bureaux, bateaux, hottes. Photos après chaque passage, prix nets, devis gratuit."),
+ "/particuliers/": ("Femme de ménage à domicile à La Rochelle | Toujours Présent", "Ménage et repassage 28 €/h, passage de 2 h à 56 €, jardinage et petit bricolage à La Rochelle. Le même intervenant chaque semaine, prix nets."),
+ "/residences-secondaires/": ("Ménage Airbnb et résidence secondaire à La Rochelle", "Ménage entre deux locations dès 55 €, veille de résidence secondaire dès 49 €/mois, remise des clés. La Rochelle et Île de Ré, photos à chaque passage."),
+ "/coproprietes/": ("Nettoyage de copropriétés à La Rochelle | Toujours Présent", "Entretien des parties communes à La Rochelle dès 125 €/mois : même intervenant, fiche de passage et rapport photo au syndic. Audit gratuit."),
+ "/bureaux/": ("Nettoyage de bureaux à La Rochelle | Toujours Présent", "Ménage de bureaux à La Rochelle dès 95 €/mois, hors de vos horaires, avec photos après chaque passage. Première prestation offerte."),
+ "/nautique/": ("Nettoyage de bateau à La Rochelle | Toujours Présent", "Nettoyage et entretien de bateaux au Port des Minimes : dès 80 €, formules dès 65 €/mois, remise flotte, rapport photo par bateau."),
+ "/canapes-matelas-tapis/": ("Nettoyage canapé, matelas et tapis à La Rochelle", "Nettoyage de canapé à domicile dès 75 €, matelas dès 70 €, tapis 55 €, par injection-extraction. La Rochelle et Île de Ré, prix confirmés sur photo."),
+ "/hottes-restaurants/": ("Dégraissage de hotte à La Rochelle | Toujours Présent", "Dégraissage de hotte et de conduit pour restaurants à La Rochelle dès 180 €, hors service, avec photos et attestation de nettoyage."),
+ "/nettoyages-obligatoires/": ("Nettoyages obligatoires à La Rochelle | Toujours Présent", "Hottes de cuisine, locaux poubelles, réservoirs d'eau : les nettoyages imposés par la réglementation, réalisés à La Rochelle avec attestation."),
+ "/multi-sites/": ("Ménage multi-sites, un seul interlocuteur | Toujours Présent", "Réseaux d'agences et franchises : un seul interlocuteur pour le ménage de tous vos sites, entreprises locales sélectionnées, preuve photo."),
+ "/devenir-partenaire/": ("Entreprise de nettoyage : devenez partenaire", "Entreprises de nettoyage de Nouvelle-Aquitaine : recevez des clients multi-sites qualifiés, commission de 10 % sur les contrats signés."),
+ "/reserver/": ("Réserver un ménage à La Rochelle | Toujours Présent", "Réservez en 2 minutes un ménage, un grand ménage, un nettoyage de canapé ou de matelas à La Rochelle. Rappel sous 24 h, prix nets."),
+ "/contact/": ("Devis nettoyage gratuit à La Rochelle | Toujours Présent", "Audit propreté gratuit de 20 minutes à La Rochelle et alentours, devis sous 24 à 48 heures. Particuliers, copropriétés, bureaux, bateaux."),
+ "/nettoyage-vitres-la-rochelle/": ("Nettoyage de vitres à La Rochelle | Toujours Présent", "Nettoyage de vitres sans traces à La Rochelle pour particuliers, commerces et bureaux, dès 90 €. Photos avant / après, prix nets."),
+ "/nettoyage-fin-de-chantier-la-rochelle/": ("Nettoyage fin de chantier à La Rochelle", "Nettoyage de fin de chantier à La Rochelle dès 250 € : poussière, traces de peinture, vitres, sols. Photos avant / après, devis sous 48 h."),
+ "/menage-fin-de-bail-la-rochelle/": ("Ménage de fin de bail à La Rochelle | Toujours Présent", "Ménage de fin de bail à La Rochelle : studio 150 €, T2 210 €, T3 280 €. Logement rendu propre pour l'état des lieux, photos à l'appui."),
+}
+
+
 def page(path: str, title: str, desc: str, body: str, extra_head: str = "") -> None:
+    title, desc = SEO.get(path, (title, desc))
     url = SITE + path
     nav = "".join(f'<a href="{h}"{" aria-current=page" if path.startswith(h) else ""}>{e(t)}</a>' for h, t in NAV)
     marquee = "".join(f"<span>{e(m)}</span>" for m in MARQUEE * 2)
@@ -273,6 +294,7 @@ def home():
   <p style="text-align:center;margin-top:24px"><a class="btn btn-line" href="/avis/">Tous les avis</a> <a class="btn btn-coral" href="{e(AVIS['lien_avis_google'])}" rel="noopener">★ Laisser un avis</a></p>
 </div></section>
 
+{liens_services()}
 <section class="block"><div class="wrap" style="max-width:860px">
   <div class="head"><span class="eyebrow">Questions fréquentes</span><h2 class="display">Ce qu'on nous demande.</h2></div>
   {faq(FAQ_HOME)}
@@ -510,6 +532,40 @@ def pages_reseau():
              ("Comment postuler ?", "Par le formulaire de contact (profil « Entreprise de nettoyage ») ou au 07 83 47 65 70.")],
             "Entreprise de nettoyage : devenez partenaire du réseau Toujours Présent",
             "Entreprises de nettoyage de Nouvelle-Aquitaine : recevez des clients multi-sites qualifiés, contre une commission de 10 % sur les contrats signés.")
+
+
+def pages_seo():
+    service("/nettoyage-vitres-la-rochelle/", "Particuliers · commerces · bureaux", "Des vitres<br>sans traces.",
+            "Vitres, baies vitrées, vitrines et cloisons vitrées nettoyées à la raclette, sans traces, à La Rochelle et alentours. Photos avant / après à chaque passage.",
+            [("Particuliers", "Fenêtres, baies vitrées, vérandas accessibles sans nacelle."), ("Commerces", "Vitrines intérieures et extérieures, en dehors de vos horaires d'ouverture."),
+             ("Bureaux", "Vitres et cloisons vitrées, en passage ponctuel ou régulier."), ("Ce que nous ne faisons pas", "Les vitres en hauteur qui demandent une nacelle ou un cordiste.")],
+            ["05-meme-evier-meme-robinet", "07-la-ou-personne-ne-regarde"],
+            [("Combien coûte un nettoyage de vitres ?", "À partir de 90 €, selon la surface et l'accès. Devis gratuit sur photo."), ("Intervenez-vous en hauteur ?", "Non : seulement ce qui est accessible sans nacelle ni cordiste."),
+             ("Où intervenez-vous ?", "La Rochelle, Lagord, Aytré, Périgny, Puilboreau, Nieul, Châtelaillon et l'Île de Ré.")], "", "")
+    service("/nettoyage-fin-de-chantier-la-rochelle/", "Artisans · promoteurs · particuliers", "Fin de chantier :<br>on rend les lieux.",
+            "Après les travaux, il reste toujours la poussière de plâtre, les traces de peinture et de joints, les vitres à reprendre. Nous remettons les lieux en état, avec des photos avant / après.",
+            [("Poussière de travaux", "Sols, plinthes, rebords, prises et interrupteurs."), ("Traces et résidus", "Peinture, joints, colle, étiquettes sur les vitrages et menuiseries."),
+             ("Sanitaires et cuisine", "Remis en état avant l'emménagement ou la livraison."), ("Évacuation légère", "Cartons et protections, hors gravats.")],
+            ["06-interieur-apres-passage", "07-la-ou-personne-ne-regarde"],
+            [("Combien coûte un nettoyage de fin de chantier ?", "À partir de 250 €, forfait fixé après visite selon la surface et l'état."), ("Sous quel délai ?", "Devis sous 48 heures, intervention en général dans la semaine."),
+             ("Enlevez-vous les gravats ?", "Non : seulement les cartons et protections légères.")], "", "")
+    service("/menage-fin-de-bail-la-rochelle/", "Locataires · propriétaires · agences", "Ménage de fin de bail,<br>prêt pour l'état des lieux.",
+            "Cuisine, sanitaires, sols, vitres intérieures, placards : le logement est rendu propre avant l'état des lieux, avec des photos qui peuvent servir de preuve.",
+            [("Cuisine", "Plaques, four, hotte, placards, réfrigérateur."), ("Salle de bain", "Calcaire, joints, robinetterie, miroirs."), ("Sols et vitres", "Tous les sols, vitres intérieures, plinthes."),
+             ("Les photos", "Avant / après de chaque pièce, utiles pour l'état des lieux.")],
+            ["06-interieur-apres-passage", "05-meme-evier-meme-robinet"],
+            [("Combien coûte un ménage de fin de bail ?", "Studio 150 €, T2 210 €, T3 280 €, prix nets."), ("Peut-on réserver en ligne ?", "Oui, sur la page Réserver, en 2 minutes."),
+             ("Intervenez-vous pour les agences ?", "Oui, entre deux locataires, avec un rapport photo pour le dossier.")], "", "")
+
+
+def liens_services():
+    L = [("/particuliers/", "Femme de ménage à domicile"), ("/menage-fin-de-bail-la-rochelle/", "Ménage de fin de bail"), ("/canapes-matelas-tapis/", "Nettoyage de canapé, matelas, tapis"),
+         ("/nettoyage-vitres-la-rochelle/", "Nettoyage de vitres"), ("/residences-secondaires/", "Ménage Airbnb et résidence secondaire"), ("/coproprietes/", "Nettoyage de copropriétés"),
+         ("/bureaux/", "Nettoyage de bureaux"), ("/nautique/", "Nettoyage de bateaux"), ("/hottes-restaurants/", "Dégraissage de hottes"),
+         ("/nettoyage-fin-de-chantier-la-rochelle/", "Nettoyage de fin de chantier"), ("/nettoyages-obligatoires/", "Nettoyages obligatoires"), ("/multi-sites/", "Ménage multi-sites")]
+    li = "".join(f'<li><a href="{h}">{e(t)} à La Rochelle</a></li>' for h, t in L)
+    return (f'<section class="block"><div class="wrap" style="max-width:860px"><div class="head"><span class="eyebrow">Nos services</span>'
+            f'<h2 class="display">Nettoyage à La Rochelle</h2></div><ul style="columns:2;line-height:2">{li}</ul></div></section>')
 
 
 OFFRES = [("Particuliers", ["Ménage et repassage : passage de 2 h (56 €)", "Ménage et repassage : passage de 3 h (84 €)", "Grand ménage d'un appartement (180 €)",
@@ -780,12 +836,12 @@ def main():
     for f in ("logo.jpg", "favicon.ico", "icon-192.png", "icon-512.png", "apple-touch-icon.png", "site.webmanifest", "vercel.json", "robots.txt", "llms.txt", "google5870c2e27db977e5.html"):
         if (ROOT / f).exists():
             shutil.copy(ROOT / f, OUT / f)
-    keep = {"", "coproprietes", "bureaux", "nautique", "residences", "contact", "particuliers", "residences-secondaires", "canapes-matelas-tapis", "hottes-restaurants", "nettoyages-obligatoires", "multi-sites", "devenir-partenaire", "reserver", "merci", "avis"}
+    keep = {"", "coproprietes", "bureaux", "nautique", "residences", "contact", "particuliers", "residences-secondaires", "canapes-matelas-tapis", "hottes-restaurants", "nettoyages-obligatoires", "multi-sites", "devenir-partenaire", "nettoyage-vitres-la-rochelle", "nettoyage-fin-de-chantier-la-rochelle", "menage-fin-de-bail-la-rochelle", "reserver", "merci", "avis"}
     for p in sorted(OLD.rglob("index.html")):
         rel = str(p.parent.relative_to(OLD)).replace(".", "")
         if rel not in keep and not rel.startswith("blog"):
             from_old(rel)
-    home(); services(); multiservices(); textiles(); hottes(); pages_reseau(); reserver(); merci(); avis_page(); contact(); blog()
+    home(); services(); multiservices(); textiles(); hottes(); pages_reseau(); pages_seo(); reserver(); merci(); avis_page(); contact(); blog()
     for name, data in kept.items():  # files added by AI SEO Crew, never overwrite a generated page
         dest = ROOT / name
         if not dest.exists():
