@@ -108,6 +108,8 @@ Pour un bateau professionnel, la [checklist audit](https://www.toujourspresent.c
 
 Pour un devis d'entretien d'hivernage au Port des Minimes, [demandez un devis](https://www.toujourspresent.com/contact/).
 
+*Article published by [AI SEO Crew](https://www.aiseocrew.com)*
+
 ## Questions fréquentes
 
 ### Quand faut-il hiverner son bateau ?
